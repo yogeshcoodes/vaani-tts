@@ -1,0 +1,2063 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Vaani • वाणी — Handmade Hindi Voice &amp; SFX Studio</title>
+
+  <!-- Google Fonts: Google Sans / Plus Jakarta Sans + Noto Sans Devanagari + Kalam for handmade notes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Optional Puter.js CDN (only used if user selects ElevenLabs manually) -->
+  <script src="https://js.puter.com/v2/" defer></script>
+
+  <style>
+    /* ===== Global Reset (User Requested) ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Google Sans", "Plus Jakarta Sans", "Noto Sans Devanagari", sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      transition: all 0.2s;
+      scroll-behavior: smooth;
+    }
+
+    /* Remove tap highlight (mobile) */
+    input,
+    textarea,
+    button,
+    select,
+    a {
+      -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+    }
+
+    /* Remove ugly focus outlines (Tesla style) */
+    a:focus,
+    a:visited,
+    a:active {
+      outline: none;
+    }
+
+    /* ===== Handmade Indian Cultural Art Palette ===== */
+    :root {
+      --paper: #F4ECE0;          /* Warm Khadi Paper */
+      --paper-card: #FBF6EE;     /* Soft Handmade Card */
+      --paper-deep: #E9DEC9;     /* Aged Parchment */
+      --ink: #231B15;            /* Deep Kajal Ink */
+      --ink-soft: #5C4D40;       /* Sepia Ink */
+      --terracotta: #B84A24;     /* Geru / Terracotta */
+      --terracotta-dark: #923718;
+      --haldi: #C98A1C;          /* Haldi Ochre */
+      --indigo: #1D324A;         /* Neel Indigo */
+      --peepal: #294A3E;         /* Peepal Leaf Green */
+      --sindoor: #B5332A;        /* Sindoor Crimson */
+      --border-ink: #2C2119;
+      --shadow-ink: 3px 3px 0px #2C2119;
+      --shadow-soft: 2px 2px 0px rgba(44, 33, 25, 0.82);
+      --ruled-line: rgba(184, 74, 36, 0.14);
+      --radius-organic: 18px 14px 20px 15px / 15px 19px 14px 18px;
+      --radius-pill: 22px 18px 24px 19px / 18px 22px 19px 21px;
+    }
+
+    /* Raatri Ink (Dark Handmade Mode) */
+    [data-theme="dark"] {
+      --paper: #171412;
+      --paper-card: #211C18;
+      --paper-deep: #2B241E;
+      --ink: #F3E9D8;
+      --ink-soft: #B9AA96;
+      --terracotta: #DF6B41;
+      --terracotta-dark: #BA502A;
+      --haldi: #E4A83A;
+      --indigo: #7FA5CE;
+      --peepal: #66A38C;
+      --sindoor: #E05A50;
+      --border-ink: #4A3D32;
+      --shadow-ink: 3px 3px 0px #0B0908;
+      --shadow-soft: 2px 2px 0px #0B0908;
+      --ruled-line: rgba(228, 168, 58, 0.13);
+    }
+
+    html {
+      height: 100%;
+      width: 100%;
+      background-color: var(--paper);
+      color: var(--ink);
+    }
+
+    body {
+      height: 100%;
+      height: 100dvh;
+      width: 100%;
+      overflow: hidden; /* App shell controls scroll so top/bottom browser bars never cover UI */
+      background-color: var(--paper);
+      color: var(--ink);
+      position: relative;
+    }
+
+    /* Subtle Handmade Paper Grain Overlay */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.045;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* ===== Safe-Area Mobile-First App Shell ===== */
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      height: 100dvh;
+      max-height: 100dvh;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      padding-left: env(safe-area-inset-left, 0px);
+      padding-right: env(safe-area-inset-right, 0px);
+      overflow: hidden;
+    }
+
+    /* ===== Top Header Bar ===== */
+    .top-bar {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 16px;
+      background: var(--paper-card);
+      border-bottom: 2px solid var(--border-ink);
+      position: relative;
+    }
+
+    /* Hand-drawn decorative border line under header */
+    .top-bar::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -5px;
+      height: 3px;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--terracotta) 0 14px,
+        transparent 14px 20px,
+        var(--haldi) 20px 30px,
+        transparent 30px 36px
+      );
+      opacity: 0.85;
+      pointer-events: none;
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-emblem {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+      border-radius: 52% 48% 55% 45% / 47% 53% 47% 53%;
+      background: var(--terracotta);
+      border: 2px solid var(--border-ink);
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFF7EB;
+    }
+
+    .brand-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.15;
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .brand-devanagari {
+      color: var(--terracotta);
+      font-weight: 700;
+    }
+
+    .brand-sub {
+      font-family: "Kalam", cursive;
+      font-size: 0.78rem;
+      color: var(--ink-soft);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .badge-free {
+      display: none;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--peepal);
+      background: var(--paper-deep);
+      border: 1.5px solid var(--border-ink);
+      border-radius: var(--radius-pill);
+    }
+
+    @media (min-width: 640px) {
+      .badge-free {
+        display: inline-flex;
+      }
+    }
+
+    .icon-btn {
+      min-width: 40px;
+      min-height: 40px;
+      padding: 0 11px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--paper);
+      color: var(--ink);
+      border: 2px solid var(--border-ink);
+      border-radius: var(--radius-pill);
+      box-shadow: var(--shadow-soft);
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .icon-btn:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: var(--shadow-ink);
+    }
+
+    .icon-btn:active {
+      transform: translate(1px, 1px);
+      box-shadow: 0 0 0 var(--border-ink);
+    }
+
+    /* ===== Scrollable Main Workspace ===== */
+    .workspace-scroll {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      padding: 16px 14px 24px;
+    }
+
+    .workspace-grid {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 920px) {
+      .workspace-scroll {
+        padding: 20px 24px 28px;
+      }
+      .workspace-grid {
+        grid-template-columns: 1.25fr 0.95fr;
+        align-items: start;
+        gap: 20px;
+      }
+    }
+
+    /* ===== Handmade Folk-Art Cards ===== */
+    .craft-card {
+      background: var(--paper-card);
+      border: 2px solid var(--border-ink);
+      border-radius: var(--radius-organic);
+      box-shadow: var(--shadow-ink);
+      padding: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .craft-card + .craft-card {
+      margin-top: 16px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1.5px dashed var(--border-ink);
+    }
+
+    .card-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .card-title span {
+      color: var(--terracotta);
+      font-weight: 700;
+    }
+
+    .hand-note {
+      font-family: "Kalam", cursive;
+      font-size: 0.8rem;
+      color: var(--ink-soft);
+    }
+
+    /* ===== Preset Story Chips ===== */
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .preset-chip {
+      padding: 7px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: var(--paper);
+      color: var(--ink);
+      border: 1.5px solid var(--border-ink);
+      border-radius: 16px 12px 15px 13px;
+      box-shadow: 1.5px 1.5px 0 var(--border-ink);
+      cursor: pointer;
+    }
+
+    .preset-chip:hover {
+      background: var(--paper-deep);
+      transform: translateY(-1px);
+    }
+
+    .preset-chip.active {
+      background: var(--indigo);
+      color: #FFF7EB;
+    }
+
+    /* ===== Ruled Parchment Script Editor ===== */
+    .script-wrap {
+      position: relative;
+      margin-bottom: 12px;
+    }
+
+    .script-box {
+      width: 100%;
+      min-height: 165px;
+      max-height: 300px;
+      resize: vertical;
+      padding: 14px 14px 14px 16px;
+      font-size: 1rem;
+      line-height: 1.75;
+      color: var(--ink);
+      background-color: var(--paper);
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 27px,
+        var(--ruled-line) 27px,
+        var(--ruled-line) 28px
+      );
+      border: 2px solid var(--border-ink);
+      border-radius: 14px 16px 13px 17px;
+      outline: none;
+    }
+
+    .script-box:focus {
+      border-color: var(--terracotta);
+      box-shadow: 0 0 0 3px rgba(184, 74, 36, 0.16);
+    }
+
+    .script-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+      font-size: 0.78rem;
+      color: var(--ink-soft);
+    }
+
+    .mini-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .mini-btn {
+      padding: 5px 10px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      background: var(--paper);
+      color: var(--ink);
+      border: 1.5px solid var(--border-ink);
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .mini-btn:hover {
+      background: var(--paper-deep);
+    }
+
+    /* ===== Emotion & SFX Rubber Stamps ===== */
+    .stamp-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--ink-soft);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .stamp-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .stamp-btn {
+      padding: 7px 11px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--ink);
+      background: var(--paper-card);
+      border: 1.5px dashed var(--terracotta);
+      border-radius: 12px 9px 13px 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .stamp-btn:hover {
+      background: var(--terracotta);
+      color: #FFF7EB;
+      border-style: solid;
+      transform: rotate(-1deg) translateY(-1px);
+    }
+
+    .stamp-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* ===== Form Fields & Engine Panels ===== */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .field-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .field-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--ink-soft);
+    }
+
+    .field-grid.two-col {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 520px) {
+      .field-grid.two-col {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .craft-select,
+    .craft-input {
+      width: 100%;
+      min-height: 42px;
+      padding: 9px 12px;
+      font-size: 0.88rem;
+      color: var(--ink);
+      background: var(--paper);
+      border: 2px solid var(--border-ink);
+      border-radius: 12px 14px 11px 13px;
+      outline: none;
+    }
+
+    .craft-select:focus,
+    .craft-input:focus {
+      border-color: var(--terracotta);
+    }
+
+    .slider-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .craft-range {
+      width: 100%;
+      accent-color: var(--terracotta);
+      cursor: pointer;
+      height: 6px;
+    }
+
+    .engine-panel {
+      display: none;
+      margin-top: 10px;
+      padding: 12px;
+      background: var(--paper-deep);
+      border: 1.5px solid var(--border-ink);
+      border-radius: 14px;
+    }
+
+    .engine-panel.active {
+      display: block;
+    }
+
+    .engine-hint {
+      margin-top: 12px;
+      padding: 10px 12px;
+      font-size: 0.8rem;
+      line-height: 1.48;
+      color: var(--ink);
+      background: var(--paper);
+      border-left: 4px solid var(--haldi);
+      border-radius: 6px 12px 12px 6px;
+    }
+
+    .engine-hint code {
+      font-family: monospace;
+      font-size: 0.78rem;
+      padding: 1px 4px;
+      background: var(--paper-deep);
+      border-radius: 4px;
+    }
+
+    /* ===== Primary Generate CTA ===== */
+    .generate-btn {
+      width: 100%;
+      min-height: 50px;
+      margin-top: 14px;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #FFF8EE;
+      background: var(--terracotta);
+      border: 2px solid var(--border-ink);
+      border-radius: var(--radius-pill);
+      box-shadow: var(--shadow-ink);
+      cursor: pointer;
+    }
+
+    .generate-btn:hover:not(:disabled) {
+      background: var(--terracotta-dark);
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0 var(--border-ink);
+    }
+
+    .generate-btn:active:not(:disabled) {
+      transform: translate(2px, 2px);
+      box-shadow: 0 0 0 var(--border-ink);
+    }
+
+    .generate-btn:disabled {
+      opacity: 0.72;
+      cursor: wait;
+    }
+
+    .spinner {
+      width: 18px;
+      height: 18px;
+      border: 2.5px solid rgba(255, 248, 238, 0.35);
+      border-top-color: #FFF8EE;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      display: none;
+    }
+
+    .generate-btn.loading .spinner {
+      display: inline-block;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* ===== Status / Error Banner ===== */
+    .status-banner {
+      display: none;
+      margin-top: 12px;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1.5px solid var(--sindoor);
+      background: rgba(181, 51, 42, 0.09);
+      color: var(--ink);
+      font-size: 0.82rem;
+      line-height: 1.45;
+    }
+
+    .status-banner.show {
+      display: block;
+    }
+
+    .fallback-btn {
+      margin-top: 8px;
+      padding: 7px 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #FFF8EE;
+      background: var(--peepal);
+      border: 1.5px solid var(--border-ink);
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* ===== Recent Takes List ===== */
+    .takes-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+
+    .takes-empty {
+      font-family: "Kalam", cursive;
+      font-size: 0.88rem;
+      color: var(--ink-soft);
+      text-align: center;
+      padding: 14px 8px;
+    }
+
+    .take-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 11px;
+      background: var(--paper);
+      border: 1.5px solid var(--border-ink);
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    .take-item.active {
+      border-color: var(--terracotta);
+      background: var(--paper-deep);
+    }
+
+    .take-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .take-title {
+      font-size: 0.84rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .take-sub {
+      font-size: 0.73rem;
+      color: var(--ink-soft);
+    }
+
+    .take-dl {
+      flex-shrink: 0;
+      padding: 6px 9px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: var(--paper-card);
+      color: var(--ink);
+      border: 1.5px solid var(--border-ink);
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    /* ===== Docked Bottom Ink Waveform Audio Player ===== */
+    .player-dock {
+      flex-shrink: 0;
+      background: var(--paper-card);
+      border-top: 2px solid var(--border-ink);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 -4px 14px rgba(0, 0, 0, 0.06);
+    }
+
+    .play-circle {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: var(--indigo);
+      color: #FFF8EE;
+      border: 2px solid var(--border-ink);
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .play-circle:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .player-center {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .player-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.78rem;
+    }
+
+    .player-track-name {
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .player-time {
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-soft);
+      flex-shrink: 0;
+    }
+
+    .wave-canvas-wrap {
+      width: 100%;
+      height: 30px;
+      cursor: pointer;
+      position: relative;
+    }
+
+    #waveCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .player-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .ctrl-pill {
+      min-width: 40px;
+      min-height: 38px;
+      padding: 0 9px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: var(--paper);
+      color: var(--ink);
+      border: 1.5px solid var(--border-ink);
+      border-radius: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ctrl-pill:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    /* ===== Floating Toast ===== */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+      transform: translateX(-50%) translateY(16px);
+      background: var(--indigo);
+      color: #FFF8EE;
+      border: 2px solid var(--border-ink);
+      border-radius: var(--radius-pill);
+      padding: 9px 16px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-ink);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 50;
+      white-space: nowrap;
+      max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ===== Top Cultural Header ===== -->
+    <header class="top-bar">
+      <div class="brand-wrap">
+        <div class="brand-emblem" aria-hidden="true">
+          <!-- Hand-drawn Diya / Sound Lotus SVG -->
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3c2 3 3.5 5 3.5 7.5a3.5 3.5 0 1 1-7 0C8.5 8 10 6 12 3Z"/>
+            <path d="M4 15.5c2.2 2.8 5.2 4 8 4s5.8-1.2 8-4"/>
+            <path d="M7 13.5c1.5 1.3 3.2 2 5 2s3.5-.7 5-2"/>
+          </svg>
+        </div>
+        <div style="min-width:0;">
+          <div class="brand-title">Vaani <span class="brand-devanagari">• वाणी</span></div>
+          <div class="brand-sub">Handmade Hindi Expressive Voice &amp; SFX Studio</div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <span class="badge-free">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M20 6 9 17l-5-5"/>
+          </svg>
+          Zero Phone Needed
+        </span>
+        <button id="themeToggle" class="icon-btn" type="button" title="Toggle Khadi / Raatri Ink Theme">
+          <span id="themeIcon">🌙</span>
+          <span id="themeText">Raatri</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ===== Independently Scrolling Workspace ===== -->
+    <main class="workspace-scroll">
+      <div class="workspace-grid">
+        <!-- LEFT COLUMN: Script & Emotion Stamps -->
+        <section class="craft-card">
+          <div class="card-header">
+            <div class="card-title-wrap">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="var(--terracotta)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>
+              </svg>
+              <h2 class="card-title">कथा व संवाद <span>• Script Pad</span></h2>
+            </div>
+            <span class="hand-note">tap tags to act</span>
+          </div>
+
+          <!-- Vivid Hindi Presets -->
+          <div class="preset-row" id="presetRow">
+            <button type="button" class="preset-chip active" data-preset="magic">✨ वाह! अद्भुत</button>
+            <button type="button" class="preset-chip" data-preset="secret">🤫 धीरे बोलो</button>
+            <button type="button" class="preset-chip" data-preset="comedy">😂 हँसी-मज़ाक</button>
+            <button type="button" class="preset-chip" data-preset="emotional">😢 भावुक कहानी</button>
+          </div>
+
+          <!-- Ruled Parchment Editor -->
+          <div class="script-wrap">
+            <textarea id="scriptInput" class="script-box" placeholder="यहाँ अपनी हिंदी या Hinglish कहानी लिखें...">[excited] वाह! ये तो सच में कमाल हो गया! [pause] [whispers] अरे धीरे बोलो, वरना सब सुन लेंगे... [laughs] हाहा, मज़ाक कर रहा हूँ यार!</textarea>
+            <div class="script-meta">
+              <span id="charCount">128 अक्षर</span>
+              <div class="mini-actions">
+                <button type="button" id="copyScriptBtn" class="mini-btn">Copy</button>
+                <button type="button" id="clearScriptBtn" class="mini-btn">Clear</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Expressive Emotion / SFX Rubber Stamps -->
+          <div class="stamp-label">
+            <span>भाव व ध्वनि मुहर • Emotion &amp; SFX Stamps</span>
+            <span class="hand-note">inserts at cursor</span>
+          </div>
+          <div class="stamp-grid" id="stampGrid">
+            <button type="button" class="stamp-btn" data-tag="[excited]">✨ [excited]</button>
+            <button type="button" class="stamp-btn" data-tag="[laughs]">😂 [laughs]</button>
+            <button type="button" class="stamp-btn" data-tag="[whispers]">🤫 [whispers]</button>
+            <button type="button" class="stamp-btn" data-tag="[sighs]">😮‍💨 [sighs]</button>
+            <button type="button" class="stamp-btn" data-tag="[sad]">😢 [sad]</button>
+            <button type="button" class="stamp-btn" data-tag="[gasps]">😲 [gasps]</button>
+            <button type="button" class="stamp-btn" data-tag="[chuckles]">🤭 [chuckles]</button>
+            <button type="button" class="stamp-btn" data-tag="[pause]">⏸️ [pause]</button>
+          </div>
+        </section>
+
+        <!-- RIGHT COLUMN: Voice Engine + Generate + Recent Takes -->
+        <div>
+          <section class="craft-card">
+            <div class="card-header">
+              <div class="card-title-wrap">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="var(--terracotta)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+                  <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                  <line x1="12" x2="12" y1="19" y2="22"/>
+                </svg>
+                <h2 class="card-title">स्वर यंत्र <span>• Voice Engine</span></h2>
+              </div>
+              <span class="hand-note">no phone required</span>
+            </div>
+
+            <div class="field-group">
+              <label for="engineSelect" class="field-label">Select Synthesis Engine (Zero Phone Verification)</label>
+              <select id="engineSelect" class="craft-select">
+                <option value="hf-edge" selected>Free Cloud Hindi • Edge Neural (Zero Login, No Phone)</option>
+                <option value="hf-ai">Free Cloud AI • Kokoro / Chatterbox Hindi (Zero Login)</option>
+                <option value="gemini-direct">Gemini 2.5 Flash TTS (Free Google Key — Best Laugh/Cry/Whisper)</option>
+                <option value="offline">Offline Browser Hindi Voice (100% Local, Instant)</option>
+                <option value="fish">Fish Audio s2.1-pro-free (Custom API Key / Proxy)</option>
+                <option value="elevenlabs">ElevenLabs via Puter.js (Optional — Needs Puter Login)</option>
+              </select>
+            </div>
+
+            <!-- Panel 1: Hugging Face Free Edge Neural Hindi (Zero Login) -->
+            <div id="panel-hf-edge" class="engine-panel active">
+              <div class="field-group">
+                <label for="hfEdgeVoice" class="field-label">Natural Hindi Neural Voice (No Sign-Up)</label>
+                <select id="hfEdgeVoice" class="craft-select">
+                  <option value="hi-IN-SwaraNeural">Swara — स्वरा (Hindi Female, Expressive)</option>
+                  <option value="hi-IN-MadhurNeural">Madhur — मधुर (Hindi Male, Clear)</option>
+                  <option value="en-IN-NeerjaNeural">Neerja — नीरजा (Indian Hinglish Female)</option>
+                  <option value="en-IN-PrabhatNeural">Prabhat — प्रभात (Indian Hinglish Male)</option>
+                </select>
+              </div>
+              <div class="field-grid two-col" style="margin-top:10px;">
+                <div class="field-group">
+                  <label for="hfEdgeRate" class="field-label">Speed: <span id="hfEdgeRateVal">0%</span></label>
+                  <div class="slider-row">
+                    <input id="hfEdgeRate" type="range" min="-40" max="40" step="5" value="0" class="craft-range" />
+                  </div>
+                </div>
+                <div class="field-group">
+                  <label for="hfEdgePitch" class="field-label">Pitch: <span id="hfEdgePitchVal">0 Hz</span></label>
+                  <div class="slider-row">
+                    <input id="hfEdgePitch" type="range" min="-15" max="15" step="1" value="0" class="craft-range" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel 2: Hugging Face Open-Source AI Hindi (Zero Login) -->
+            <div id="panel-hf-ai" class="engine-panel">
+              <div class="field-grid two-col">
+                <div class="field-group">
+                  <label for="hfAiSpace" class="field-label">Open-Source Hindi Model</label>
+                  <select id="hfAiSpace" class="craft-select">
+                    <option value="leonelhs/kokoro-tts-hindi">Kokoro-82M Hindi (Fast &amp; Clean)</option>
+                    <option value="ResembleAI/Chatterbox-Multilingual-TTS-hi">Chatterbox Hindi (Dramatic Tone)</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="hfKokoroVoice" class="field-label">Kokoro Voice</label>
+                  <select id="hfKokoroVoice" class="craft-select">
+                    <option value="hf_alpha">hf_alpha (Hindi Female 1)</option>
+                    <option value="hf_beta">hf_beta (Hindi Female 2)</option>
+                    <option value="hm_omega">hm_omega (Hindi Male 1)</option>
+                    <option value="hm_psi">hm_psi (Hindi Male 2)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field-group" style="margin-top:10px;">
+                <label for="hfExaggeration" class="field-label">Emotion / Speed Intensity: <span id="hfExaggerationVal">1.00</span></label>
+                <div class="slider-row">
+                  <input id="hfExaggeration" type="range" min="0.5" max="1.5" step="0.05" value="1.0" class="craft-range" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel 3: Direct Gemini 2.5 Flash TTS (Free Google AI Studio Key — No Phone) -->
+            <div id="panel-gemini-direct" class="engine-panel">
+              <div class="field-group">
+                <label for="geminiApiKey" class="field-label">
+                  Free Google AI Studio Key (No Phone —
+                  <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" style="color:var(--terracotta); text-decoration:underline;">Get Free Key</a>)
+                </label>
+                <input id="geminiApiKey" type="password" class="craft-input" placeholder="Paste AIza... key (saved only in your browser)" />
+              </div>
+              <div class="field-grid two-col" style="margin-top:10px;">
+                <div class="field-group">
+                  <label for="geminiVoice" class="field-label">Gemini Acting Voice</label>
+                  <select id="geminiVoice" class="craft-select">
+                    <option value="Puck">Puck (Lively &amp; Expressive)</option>
+                    <option value="Kore">Kore (Warm &amp; Natural)</option>
+                    <option value="Charon">Charon (Deep &amp; Dramatic)</option>
+                    <option value="Aoede">Aoede (Melodic &amp; Soft)</option>
+                    <option value="Fenrir">Fenrir (Bold &amp; Resonant)</option>
+                    <option value="Zephyr">Zephyr (Bright &amp; Clear)</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="geminiStyle" class="field-label">Acting / Emotion Direction</label>
+                  <input id="geminiStyle" type="text" class="craft-input" value="Expressive theatrical Hindi with realistic laughs, whispers, sighs, and pauses" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel 4: Offline Browser Hindi Voice -->
+            <div id="panel-offline" class="engine-panel">
+              <div class="field-group">
+                <label for="offlineVoice" class="field-label">Local Device Voice</label>
+                <select id="offlineVoice" class="craft-select">
+                  <option value="">Auto-Select Best Hindi (hi-IN) Voice</option>
+                </select>
+              </div>
+              <div class="field-grid two-col" style="margin-top:10px;">
+                <div class="field-group">
+                  <label for="offlineRate" class="field-label">Speed: <span id="offlineRateVal">1.00x</span></label>
+                  <input id="offlineRate" type="range" min="0.6" max="1.6" step="0.05" value="1.0" class="craft-range" />
+                </div>
+                <div class="field-group">
+                  <label for="offlinePitch" class="field-label">Pitch: <span id="offlinePitchVal">1.00</span></label>
+                  <input id="offlinePitch" type="range" min="0.6" max="1.5" step="0.05" value="1.0" class="craft-range" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel 5: Fish Audio -->
+            <div id="panel-fish" class="engine-panel">
+              <div class="field-group">
+                <label for="fishEndpoint" class="field-label">Fish Audio API or Cloudflare Proxy URL</label>
+                <input id="fishEndpoint" type="text" class="craft-input" value="https://api.fish.audio/v1/tts" />
+              </div>
+              <div class="field-group" style="margin-top:8px;">
+                <label for="fishApiKey" class="field-label">Fish Audio API Key</label>
+                <input id="fishApiKey" type="password" class="craft-input" placeholder="Paste your free Fish Audio API key..." />
+              </div>
+            </div>
+
+            <!-- Panel 6: ElevenLabs via Puter.js (Optional) -->
+            <div id="panel-elevenlabs" class="engine-panel">
+              <div class="field-grid two-col">
+                <div class="field-group">
+                  <label for="elModel" class="field-label">Model</label>
+                  <select id="elModel" class="craft-select">
+                    <option value="eleven_v3" selected>eleven_v3 (Best SFX &amp; Hindi)</option>
+                    <option value="eleven_multilingual_v2">eleven_multilingual_v2</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="elVoice" class="field-label">Voice</label>
+                  <select id="elVoice" class="craft-select">
+                    <option value="21m00Tcm4TlvDq8ikWAM">Rachel (Warm &amp; Clear)</option>
+                    <option value="EXAVITQu4vr4xnSDxMaL">Bella (Expressive)</option>
+                    <option value="pNInz6obpgDQGcFmaJgB">Adam (Deep Narrator)</option>
+                    <option value="TxGEqnHWrfWFTfGW9XjX">Josh (Energetic)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field-group" style="margin-top:10px;">
+                <label for="elCustomVoice" class="field-label">Optional Custom ElevenLabs Voice ID</label>
+                <input id="elCustomVoice" type="text" class="craft-input" placeholder="Paste any ElevenLabs Voice ID..." />
+              </div>
+            </div>
+
+            <p id="engineHintBox" class="engine-hint">
+              <strong>Free Cloud Hindi (Zero Login):</strong> Uses Microsoft Edge Neural Hindi voices via public Hugging Face Gradio CDN. <strong>No account, no phone number, and no API key required!</strong>
+            </p>
+
+            <!-- Generate CTA -->
+            <button id="generateBtn" type="button" class="generate-btn">
+              <span class="spinner" aria-hidden="true"></span>
+              <span id="generateLabel">🎙️ आवाज़ बनाएं • Generate Voice</span>
+            </button>
+
+            <!-- Inline Friendly Error / Fallback Banner -->
+            <div id="statusBanner" class="status-banner" role="alert">
+              <div id="statusMsg"></div>
+              <button type="button" id="fallbackOfflineBtn" class="fallback-btn">
+                🔊 Switch &amp; Play Offline Hindi Now
+              </button>
+            </div>
+          </section>
+
+          <!-- Recent Takes Card -->
+          <section class="craft-card">
+            <div class="card-header">
+              <div class="card-title-wrap">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--terracotta)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"/>
+                  <polyline points="12 6 12 12 16 14"/>
+                </svg>
+                <h2 class="card-title">पिछली रिकॉर्डिंग <span>• Recent Takes</span></h2>
+              </div>
+              <span id="takesCount" class="hand-note">0 takes</span>
+            </div>
+            <div id="takesList" class="takes-list">
+              <div class="takes-empty">अभी कोई आवाज़ नहीं बनी — ऊपर "आवाज़ बनाएं" दबाएँ।</div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <!-- ===== Docked Bottom Ink Waveform Audio Player ===== -->
+    <footer class="player-dock">
+      <button id="playPauseBtn" class="play-circle" type="button" disabled aria-label="Play or Pause">
+        <svg id="playIcon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+          <polygon points="6 4 20 12 6 20 6 4"/>
+        </svg>
+      </button>
+
+      <div class="player-center">
+        <div class="player-top-row">
+          <span id="playerTrackName" class="player-track-name">Ready to craft Hindi voice...</span>
+          <span id="playerTime" class="player-time">0:00 / 0:00</span>
+        </div>
+        <div class="wave-canvas-wrap" id="waveWrap" title="Click or drag to seek">
+          <canvas id="waveCanvas"></canvas>
+        </div>
+      </div>
+
+      <div class="player-controls">
+        <button id="speedBtn" class="ctrl-pill" type="button" title="Playback Speed">1x</button>
+        <button id="downloadBtn" class="ctrl-pill" type="button" disabled title="Download Audio">⬇️</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      /* ===== DOM References ===== */
+      const rootEl = document.documentElement;
+      const themeToggle = document.getElementById("themeToggle");
+      const themeIcon = document.getElementById("themeIcon");
+      const themeText = document.getElementById("themeText");
+
+      const presetRow = document.getElementById("presetRow");
+      const scriptInput = document.getElementById("scriptInput");
+      const charCount = document.getElementById("charCount");
+      const copyScriptBtn = document.getElementById("copyScriptBtn");
+      const clearScriptBtn = document.getElementById("clearScriptBtn");
+      const stampGrid = document.getElementById("stampGrid");
+
+      const engineSelect = document.getElementById("engineSelect");
+      const engineHintBox = document.getElementById("engineHintBox");
+
+      const hfEdgeVoice = document.getElementById("hfEdgeVoice");
+      const hfEdgeRate = document.getElementById("hfEdgeRate");
+      const hfEdgeRateVal = document.getElementById("hfEdgeRateVal");
+      const hfEdgePitch = document.getElementById("hfEdgePitch");
+      const hfEdgePitchVal = document.getElementById("hfEdgePitchVal");
+
+      const hfAiSpace = document.getElementById("hfAiSpace");
+      const hfKokoroVoice = document.getElementById("hfKokoroVoice");
+      const hfExaggeration = document.getElementById("hfExaggeration");
+      const hfExaggerationVal = document.getElementById("hfExaggerationVal");
+
+      const geminiApiKey = document.getElementById("geminiApiKey");
+      const geminiVoice = document.getElementById("geminiVoice");
+      const geminiStyle = document.getElementById("geminiStyle");
+
+      const offlineVoice = document.getElementById("offlineVoice");
+      const offlineRate = document.getElementById("offlineRate");
+      const offlineRateVal = document.getElementById("offlineRateVal");
+      const offlinePitch = document.getElementById("offlinePitch");
+      const offlinePitchVal = document.getElementById("offlinePitchVal");
+
+      const fishEndpoint = document.getElementById("fishEndpoint");
+      const fishApiKey = document.getElementById("fishApiKey");
+
+      const elModel = document.getElementById("elModel");
+      const elVoice = document.getElementById("elVoice");
+      const elCustomVoice = document.getElementById("elCustomVoice");
+
+      const generateBtn = document.getElementById("generateBtn");
+      const generateLabel = document.getElementById("generateLabel");
+      const statusBanner = document.getElementById("statusBanner");
+      const statusMsg = document.getElementById("statusMsg");
+      const fallbackOfflineBtn = document.getElementById("fallbackOfflineBtn");
+
+      const takesList = document.getElementById("takesList");
+      const takesCount = document.getElementById("takesCount");
+
+      const playPauseBtn = document.getElementById("playPauseBtn");
+      const playIcon = document.getElementById("playIcon");
+      const playerTrackName = document.getElementById("playerTrackName");
+      const playerTime = document.getElementById("playerTime");
+      const waveWrap = document.getElementById("waveWrap");
+      const waveCanvas = document.getElementById("waveCanvas");
+      const waveCtx = waveCanvas.getContext("2d");
+      const speedBtn = document.getElementById("speedBtn");
+      const downloadBtn = document.getElementById("downloadBtn");
+      const toastEl = document.getElementById("toast");
+
+      /* ===== Presets & Engine Hints ===== */
+      const PRESETS = {
+        magic: "[excited] वाह! ये तो सच में कमाल हो गया! [pause] [whispers] अरे धीरे बोलो, वरना सब सुन लेंगे... [laughs] हाहा, मज़ाक कर रहा हूँ यार!",
+        secret: "[whispers] श्श... शांत रहो! [pause] उस पुराने दरवाज़े के पीछे कोई है... [gasps] अरे, ये आवाज़ कैसी थी?",
+        comedy: "[chuckles] सुनो भाई, आज सुबह चाय की जगह मैंने नमक वाला पानी पी लिया! [laughs] पूरा दिन मुँह बिगड़ा रहा, [sighs] अब क्या ही बताऊँ!",
+        emotional: "[sighs] कभी-कभी पुराने दिन बहुत याद आते हैं... [pause] [sad] वो शाम की बारिश, मिट्टी की खुशबू, और सबका साथ बैठना।"
+      };
+
+      const ENGINE_HINTS = {
+        "hf-edge": "<strong>Free Cloud Hindi (Zero Login):</strong> Uses Microsoft Edge Neural Hindi voices via public Hugging Face Gradio CDN. <strong>No account, no phone number, and no API key required!</strong>",
+        "hf-ai": "<strong>Open-Source Hindi AI (Zero Login):</strong> Connects directly to free public Kokoro-82M or Chatterbox Hindi Spaces. No login or phone needed (may take 5–15s if waking up).",
+        "gemini-direct": "<strong>Gemini 2.5 Flash TTS (Best Acting &amp; SFX):</strong> Understands Hindi crying, laughing, whispering &amp; <code>[excited]</code>/<code>[whispers]</code>/<code>[laughs]</code> cues! Uses a free Google AI Studio key—<strong>zero phone verification</strong>.",
+        offline: "<strong>Offline Browser Voice:</strong> 100% private local playback using your device's built-in Hindi (<code>hi-IN</code>) speech synthesizer.",
+        fish: "<strong>Fish Audio s2.1-pro-free:</strong> Supports 83 languages &amp; inline emotion tags. Use a Cloudflare Worker proxy URL if calling from a public site.",
+        elevenlabs: "<strong>ElevenLabs via Puter.js:</strong> Optional CDN provider that requires a free Puter account (may ask for phone verification)."
+      };
+
+      /* ===== App State ===== */
+      const SPEEDS = [0.85, 1, 1.15, 1.25];
+      let speedIndex = 1;
+      let currentAudio = null;
+      let currentTake = null;
+      let takes = [];
+      let toastTimer = null;
+      let wavePhase = 0;
+      let animFrameId = null;
+      let isOfflineSpeaking = false;
+      let gradioModulePromise = null;
+
+      /* ===== Toast Helper ===== */
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2600);
+      }
+
+      function hideBanner() {
+        statusBanner.classList.remove("show");
+      }
+
+      function showBanner(msg) {
+        statusMsg.textContent = msg;
+        statusBanner.classList.add("show");
+      }
+
+      /* ===== Theme Toggle ===== */
+      function applyTheme(mode) {
+        if (mode === "dark") {
+          rootEl.setAttribute("data-theme", "dark");
+          themeIcon.textContent = "☀️";
+          themeText.textContent = "Khadi";
+        } else {
+          rootEl.removeAttribute("data-theme");
+          themeIcon.textContent = "🌙";
+          themeText.textContent = "Raatri";
+        }
+        drawWaveform();
+      }
+
+      themeToggle.addEventListener("click", () => {
+        const next = rootEl.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        applyTheme(next);
+        try { localStorage.setItem("vaani_theme", next); } catch (e) {}
+      });
+
+      /* ===== Script Editor, Presets & Stamps ===== */
+      function updateCharCount() {
+        charCount.textContent = `${scriptInput.value.length} अक्षर`;
+      }
+      scriptInput.addEventListener("input", updateCharCount);
+      updateCharCount();
+
+      presetRow.addEventListener("click", (e) => {
+        const btn = e.target.closest(".preset-chip");
+        if (!btn) return;
+        const key = btn.dataset.preset;
+        if (!PRESETS[key]) return;
+        presetRow.querySelectorAll(".preset-chip").forEach((c) => c.classList.remove("active"));
+        btn.classList.add("active");
+        scriptInput.value = PRESETS[key];
+        updateCharCount();
+        showToast("Preset loaded");
+      });
+
+      stampGrid.addEventListener("click", (e) => {
+        const btn = e.target.closest(".stamp-btn");
+        if (!btn) return;
+        const tag = btn.dataset.tag;
+        const start = scriptInput.selectionStart ?? scriptInput.value.length;
+        const end = scriptInput.selectionEnd ?? scriptInput.value.length;
+        const before = scriptInput.value.slice(0, start);
+        const after = scriptInput.value.slice(end);
+        const spacerBefore = before.length && !before.endsWith(" ") ? " " : "";
+        const spacerAfter = after.length && !after.startsWith(" ") ? " " : " ";
+        const insertStr = `${spacerBefore}${tag}${spacerAfter}`;
+        scriptInput.value = before + insertStr + after;
+        const newPos = start + insertStr.length;
+        scriptInput.focus();
+        scriptInput.setSelectionRange(newPos, newPos);
+        updateCharCount();
+      });
+
+      copyScriptBtn.addEventListener("click", () => {
+        scriptInput.select();
+        try {
+          document.execCommand("copy");
+          showToast("Script copied!");
+        } catch (err) {
+          showToast("Could not copy automatically");
+        }
+      });
+
+      clearScriptBtn.addEventListener("click", () => {
+        scriptInput.value = "";
+        updateCharCount();
+        scriptInput.focus();
+      });
+
+      /* ===== Engine Switcher & Sliders ===== */
+      function switchEnginePanel(engine) {
+        document.querySelectorAll(".engine-panel").forEach((p) => p.classList.remove("active"));
+        const activePanel = document.getElementById(`panel-${engine}`);
+        if (activePanel) activePanel.classList.add("active");
+        engineHintBox.innerHTML = ENGINE_HINTS[engine] || "";
+        hideBanner();
+      }
+
+      engineSelect.addEventListener("change", () => switchEnginePanel(engineSelect.value));
+
+      hfEdgeRate.addEventListener("input", () => {
+        const v = parseInt(hfEdgeRate.value, 10);
+        hfEdgeRateVal.textContent = `${v > 0 ? "+" : ""}${v}%`;
+      });
+      hfEdgePitch.addEventListener("input", () => {
+        const v = parseInt(hfEdgePitch.value, 10);
+        hfEdgePitchVal.textContent = `${v > 0 ? "+" : ""}${v} Hz`;
+      });
+      hfExaggeration.addEventListener("input", () => {
+        hfExaggerationVal.textContent = parseFloat(hfExaggeration.value).toFixed(2);
+      });
+      offlineRate.addEventListener("input", () => {
+        offlineRateVal.textContent = `${parseFloat(offlineRate.value).toFixed(2)}x`;
+      });
+      offlinePitch.addEventListener("input", () => {
+        offlinePitchVal.textContent = parseFloat(offlinePitch.value).toFixed(2);
+      });
+
+      geminiApiKey.addEventListener("change", () => {
+        try { localStorage.setItem("vaani_gemini_key", geminiApiKey.value.trim()); } catch (e) {}
+      });
+
+      /* ===== Populate Local Offline Browser Voices ===== */
+      function populateOfflineVoices() {
+        if (!("speechSynthesis" in window)) return;
+        const voices = window.speechSynthesis.getVoices();
+        if (!voices.length) return;
+        const sorted = [...voices].sort((a, b) => {
+          const aHi = a.lang.toLowerCase().startsWith("hi") ? 0 : a.lang.toLowerCase().includes("in") ? 1 : 2;
+          const bHi = b.lang.toLowerCase().startsWith("hi") ? 0 : b.lang.toLowerCase().includes("in") ? 1 : 2;
+          return aHi - bHi;
+        });
+        offlineVoice.innerHTML = '<option value="">Auto-Select Best Hindi (hi-IN) Voice</option>';
+        sorted.forEach((v) => {
+          const opt = document.createElement("option");
+          opt.value = v.name;
+          opt.textContent = `${v.name} (${v.lang})`;
+          offlineVoice.appendChild(opt);
+        });
+      }
+      if ("speechSynthesis" in window) {
+        populateOfflineVoices();
+        window.speechSynthesis.onvoiceschanged = populateOfflineVoices;
+      }
+
+      /* ===== Gradio Client CDN Helpers (Zero Login) ===== */
+      async function getGradioClient() {
+        if (!gradioModulePromise) {
+          gradioModulePromise = import("https://cdn.jsdelivr.net/npm/@gradio/client/dist/index.min.js");
+        }
+        const mod = await gradioModulePromise;
+        return mod.Client;
+      }
+
+      function stripTagsForNeutralTTS(text) {
+        return text
+          .replace(/\[pause\]/gi, "... ")
+          .replace(/\[[^\]]+\]/g, " ")
+          .replace(/\s+/g, " ")
+          .trim();
+      }
+
+      function findMatchingChoice(app, keyword, fallback) {
+        try {
+          const comps = app.config && Array.isArray(app.config.components) ? app.config.components : [];
+          for (const c of comps) {
+            const choices = c.props && Array.isArray(c.props.choices) ? c.props.choices : [];
+            for (const ch of choices) {
+              const val = Array.isArray(ch) ? ch[1] : ch;
+              const label = Array.isArray(ch) ? ch[0] : ch;
+              if (
+                String(val).toLowerCase().includes(keyword.toLowerCase()) ||
+                String(label).toLowerCase().includes(keyword.toLowerCase())
+              ) {
+                return val;
+              }
+            }
+          }
+        } catch (e) {}
+        return fallback;
+      }
+
+      function extractGradioAudioUrl(result) {
+        const items = Array.isArray(result && result.data) ? result.data : [result];
+        for (const item of items) {
+          if (!item) continue;
+          if (typeof item === "string" && (item.startsWith("http") || item.startsWith("data:audio"))) {
+            return item;
+          }
+          if (typeof item === "object") {
+            if (typeof item.url === "string" && item.url) return item.url;
+            if (item.audio && typeof item.audio.url === "string") return item.audio.url;
+          }
+        }
+        return "";
+      }
+
+      async function callPublicHindiSpace(spaceId, opts) {
+        const Client = await getGradioClient();
+        const app = await Client.connect(spaceId);
+        const apiInfo = await app.view_api();
+        const named = apiInfo && apiInfo.named_endpoints ? Object.entries(apiInfo.named_endpoints) : [];
+        const unnamed = apiInfo && apiInfo.unnamed_endpoints ? Object.entries(apiInfo.unnamed_endpoints) : [];
+        const endpoints = [...named, ...unnamed];
+        if (!endpoints.length) {
+          throw new Error("Space API endpoint unavailable right now.");
+        }
+
+        const chosen = endpoints.find(([, meta]) =>
+          Array.isArray(meta.returns) &&
+          meta.returns.some((r) => String(r.component || "").toLowerCase().includes("audio"))
+        ) || endpoints[0];
+
+        const [epName, epMeta] = chosen;
+        const params = Array.isArray(epMeta.parameters) ? epMeta.parameters : [];
+        let textAssigned = false;
+
+        const args = params.map((p) => {
+          const label = String(p.label || p.parameter_name || "").toLowerCase();
+          const comp = String(p.component || "").toLowerCase();
+
+          if (!textAssigned && (comp.includes("textbox") || label.includes("text") || label.includes("input"))) {
+            textAssigned = true;
+            return opts.text;
+          }
+          if (label.includes("voice") || label.includes("speaker") || comp.includes("dropdown")) {
+            if (opts.voiceKeyword) {
+              return findMatchingChoice(app, opts.voiceKeyword, opts.voiceFallback || p.parameter_default);
+            }
+          }
+          if (label.includes("rate")) return opts.rate !== undefined ? opts.rate : (p.parameter_default ?? 0);
+          if (label.includes("pitch")) return opts.pitch !== undefined ? opts.pitch : (p.parameter_default ?? 0);
+          if (label.includes("speed")) return opts.speed !== undefined ? opts.speed : (p.parameter_default ?? 1.0);
+          if (label.includes("exaggerat")) return opts.exaggeration !== undefined ? opts.exaggeration : (p.parameter_default ?? 0.5);
+          return p.parameter_default !== undefined ? p.parameter_default : null;
+        });
+
+        const targetEp = isNaN(Number(epName)) ? epName : Number(epName);
+        const res = await app.predict(targetEp, args);
+        const audioUrl = extractGradioAudioUrl(res);
+        if (!audioUrl) {
+          throw new Error("No audio returned from Space. Try again or switch engine.");
+        }
+        return audioUrl;
+      }
+
+      /* ===== Convert Gemini Base64 Linear16 PCM to Playable WAV Blob URL ===== */
+      function pcmBase64ToWavUrl(base64Data, sampleRate) {
+        const binaryStr = atob(base64Data);
+        const pcmLen = binaryStr.length;
+        const buffer = new ArrayBuffer(44 + pcmLen);
+        const view = new DataView(buffer);
+
+        const writeStr = (offset, str) => {
+          for (let i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i));
+        };
+
+        writeStr(0, "RIFF");
+        view.setUint32(4, 36 + pcmLen, true);
+        writeStr(8, "WAVE");
+        writeStr(12, "fmt ");
+        view.setUint32(16, 16, true);
+        view.setUint16(20, 1, true);
+        view.setUint16(22, 1, true);
+        view.setUint32(24, sampleRate, true);
+        view.setUint32(28, sampleRate * 2, true);
+        view.setUint16(32, 2, true);
+        view.setUint16(34, 16, true);
+        writeStr(36, "data");
+        view.setUint32(40, pcmLen, true);
+
+        const bytes = new Uint8Array(buffer, 44);
+        for (let i = 0; i < pcmLen; i++) bytes[i] = binaryStr.charCodeAt(i);
+
+        return URL.createObjectURL(new Blob([buffer], { type: "audio/wav" }));
+      }
+
+      /* ===== Error Parser ===== */
+      function parseErrorInfo(err) {
+        if (!err) return { code: "", message: "Unknown error" };
+        if (typeof err === "string") return { code: "", message: err };
+        const nested = err.error || err;
+        return {
+          code: nested.code || err.code || "",
+          message: nested.message || err.message || JSON.stringify(err)
+        };
+      }
+
+      /* ===== Responsive Ink Waveform Canvas ===== */
+      function resizeWaveformCanvas() {
+        const rect = waveWrap.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        waveCanvas.width = Math.max(10, Math.floor(rect.width * dpr));
+        waveCanvas.height = Math.max(10, Math.floor(rect.height * dpr));
+        waveCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        drawWaveform();
+      }
+      window.addEventListener("resize", resizeWaveformCanvas);
+
+      function drawWaveform() {
+        const rect = waveWrap.getBoundingClientRect();
+        const w = rect.width;
+        const h = rect.height;
+        if (!w || !h) return;
+
+        waveCtx.clearRect(0, 0, w, h);
+
+        const styles = getComputedStyle(rootEl);
+        const inkColor = styles.getPropertyValue("--terracotta").trim() || "#B84A24";
+        const mutedColor = styles.getPropertyValue("--border-ink").trim() || "#2C2119";
+
+        const progress = currentAudio && currentAudio.duration
+          ? currentAudio.currentTime / currentAudio.duration
+          : 0;
+        const isPlaying = isOfflineSpeaking || (currentAudio && !currentAudio.paused);
+
+        const barCount = Math.max(24, Math.floor(w / 6));
+        const gap = w / barCount;
+
+        for (let i = 0; i < barCount; i++) {
+          const ratio = i / barCount;
+          const seed = Math.sin(i * 0.72) * 0.45 + Math.cos(i * 1.43) * 0.35;
+          const dynamic = isPlaying ? Math.sin(wavePhase + i * 0.45) * 0.32 : 0;
+          const amp = Math.max(0.18, Math.min(0.95, 0.48 + seed * 0.35 + dynamic));
+          const barH = amp * (h - 6);
+          const x = i * gap + gap * 0.25;
+          const y = (h - barH) / 2;
+
+          waveCtx.fillStyle = (ratio <= progress || isOfflineSpeaking) ? inkColor : mutedColor;
+          waveCtx.globalAlpha = (ratio <= progress || isOfflineSpeaking) ? 0.95 : 0.26;
+          waveCtx.beginPath();
+          waveCtx.roundRect(x, y, Math.max(2.2, gap * 0.52), barH, 2);
+          waveCtx.fill();
+        }
+        waveCtx.globalAlpha = 1;
+      }
+
+      function startWaveAnimation() {
+        cancelAnimationFrame(animFrameId);
+        const loop = () => {
+          const isPlaying = isOfflineSpeaking || (currentAudio && !currentAudio.paused);
+          if (isPlaying) {
+            wavePhase += 0.14;
+            drawWaveform();
+            animFrameId = requestAnimationFrame(loop);
+          } else {
+            drawWaveform();
+          }
+        };
+        animFrameId = requestAnimationFrame(loop);
+      }
+
+      function formatTime(sec) {
+        if (!isFinite(sec) || sec < 0) return "0:00";
+        const m = Math.floor(sec / 60);
+        const s = Math.floor(sec % 60);
+        return `${m}:${s < 10 ? "0" : ""}${s}`;
+      }
+
+      function setPlayIcon(playing) {
+        playIcon.innerHTML = playing
+          ? '<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>'
+          : '<polygon points="6 4 20 12 6 20 6 4"/>';
+      }
+
+      function stopAllPlayback() {
+        if (currentAudio) {
+          currentAudio.pause();
+          currentAudio.currentTime = 0;
+        }
+        if ("speechSynthesis" in window) {
+          window.speechSynthesis.cancel();
+        }
+        isOfflineSpeaking = false;
+        setPlayIcon(false);
+        drawWaveform();
+      }
+
+      /* ===== Load & Play a Take ===== */
+      function loadTake(take, autoplay = true) {
+        stopAllPlayback();
+        currentTake = take;
+        playerTrackName.textContent = take.label;
+        playPauseBtn.disabled = false;
+        downloadBtn.disabled = !(take.url || (take.audioEl && take.audioEl.src));
+
+        const audio = take.audioEl || new Audio(take.url);
+        currentAudio = audio;
+        audio.playbackRate = SPEEDS[speedIndex];
+
+        audio.onloadedmetadata = () => {
+          playerTime.textContent = `${formatTime(audio.currentTime)} / ${formatTime(audio.duration)}`;
+        };
+        audio.ontimeupdate = () => {
+          playerTime.textContent = `${formatTime(audio.currentTime)} / ${formatTime(audio.duration)}`;
+          drawWaveform();
+        };
+        audio.onplay = () => {
+          setPlayIcon(true);
+          startWaveAnimation();
+        };
+        audio.onpause = () => {
+          setPlayIcon(false);
+          drawWaveform();
+        };
+        audio.onended = () => {
+          setPlayIcon(false);
+          drawWaveform();
+        };
+
+        renderTakes();
+        if (autoplay) {
+          audio.play().catch(() => showToast("Tap ▶ to play audio"));
+        }
+      }
+
+      function addTakeRecord(take) {
+        takes.unshift(take);
+        if (takes.length > 15) takes.pop();
+        loadTake(take, true);
+      }
+
+      function renderTakes() {
+        takesCount.textContent = `${takes.length} ${takes.length === 1 ? "take" : "takes"}`;
+        if (!takes.length) {
+          takesList.innerHTML = '<div class="takes-empty">अभी कोई आवाज़ नहीं बनी — ऊपर "आवाज़ बनाएं" दबाएँ।</div>';
+          return;
+        }
+        takesList.innerHTML = "";
+        takes.forEach((t) => {
+          const row = document.createElement("div");
+          row.className = `take-item${currentTake && currentTake.id === t.id ? " active" : ""}`;
+          row.innerHTML = `
+            <div class="take-info">
+              <div class="take-title">${t.snippet}</div>
+              <div class="take-sub">${t.engineLabel} • ${t.timeStr}</div>
+            </div>
+            <button type="button" class="take-dl" title="Download">⬇️</button>
+          `;
+          row.addEventListener("click", (e) => {
+            if (e.target.closest(".take-dl")) {
+              downloadTake(t);
+              return;
+            }
+            loadTake(t, true);
+          });
+          takesList.appendChild(row);
+        });
+      }
+
+      async function downloadTake(take) {
+        if (!take) return;
+        const src = take.url || (take.audioEl && take.audioEl.src);
+        if (!src) {
+          showToast("No downloadable file for this take");
+          return;
+        }
+        const ext = take.ext || "mp3";
+        try {
+          const resp = await fetch(src);
+          const blob = await resp.blob();
+          const blobUrl = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = blobUrl;
+          a.download = `vaani-take-${take.id}.${ext}`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(blobUrl), 2500);
+          showToast(`Downloading ${ext.toUpperCase()}...`);
+        } catch (err) {
+          const a = document.createElement("a");
+          a.href = src;
+          a.download = `vaani-take-${take.id}.${ext}`;
+          a.target = "_blank";
+          a.click();
+        }
+      }
+
+      /* ===== Player Controls ===== */
+      playPauseBtn.addEventListener("click", () => {
+        if (isOfflineSpeaking) {
+          stopAllPlayback();
+          return;
+        }
+        if (!currentAudio) return;
+        if (currentAudio.paused) {
+          currentAudio.play().catch(() => {});
+        } else {
+          currentAudio.pause();
+        }
+      });
+
+      speedBtn.addEventListener("click", () => {
+        speedIndex = (speedIndex + 1) % SPEEDS.length;
+        const spd = SPEEDS[speedIndex];
+        speedBtn.textContent = `${spd}x`;
+        if (currentAudio) currentAudio.playbackRate = spd;
+      });
+
+      downloadBtn.addEventListener("click", () => downloadTake(currentTake));
+
+      waveWrap.addEventListener("click", (e) => {
+        if (!currentAudio || !currentAudio.duration) return;
+        const rect = waveWrap.getBoundingClientRect();
+        const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+        currentAudio.currentTime = ratio * currentAudio.duration;
+        drawWaveform();
+      });
+
+      /* ===== Offline Hindi Speech Helper ===== */
+      function speakOffline(rawText) {
+        if (!("speechSynthesis" in window)) {
+          showBanner("Your browser does not support built-in Speech Synthesis.");
+          return;
+        }
+        stopAllPlayback();
+        const cleanText = stripTagsForNeutralTTS(rawText);
+        if (!cleanText) {
+          showToast("कृपया बोलने के लिए कुछ लिखें");
+          return;
+        }
+        const utter = new SpeechSynthesisUtterance(cleanText);
+        utter.lang = "hi-IN";
+        utter.rate = parseFloat(offlineRate.value) || 1.0;
+        utter.pitch = parseFloat(offlinePitch.value) || 1.0;
+
+        const voices = window.speechSynthesis.getVoices();
+        const chosenName = offlineVoice.value;
+        const picked = chosenName
+          ? voices.find((v) => v.name === chosenName)
+          : voices.find((v) => v.lang.toLowerCase().startsWith("hi")) ||
+            voices.find((v) => v.lang.toLowerCase().includes("in"));
+        if (picked) utter.voice = picked;
+
+        playerTrackName.textContent = `Offline Hindi — ${cleanText.slice(0, 34)}`;
+        playerTime.textContent = "Live";
+        playPauseBtn.disabled = false;
+        downloadBtn.disabled = true;
+
+        utter.onstart = () => {
+          isOfflineSpeaking = true;
+          setPlayIcon(true);
+          startWaveAnimation();
+        };
+        utter.onend = () => {
+          isOfflineSpeaking = false;
+          setPlayIcon(false);
+          drawWaveform();
+        };
+        utter.onerror = () => {
+          isOfflineSpeaking = false;
+          setPlayIcon(false);
+          drawWaveform();
+        };
+
+        window.speechSynthesis.speak(utter);
+        showToast("Offline Hindi speaking...");
+      }
+
+      fallbackOfflineBtn.addEventListener("click", () => {
+        hideBanner();
+        engineSelect.value = "offline";
+        switchEnginePanel("offline");
+        speakOffline(scriptInput.value.trim());
+      });
+
+      /* ===== Main Synthesis Trigger ===== */
+      function setGenerating(busy) {
+        generateBtn.disabled = busy;
+        generateBtn.classList.toggle("loading", busy);
+        generateLabel.textContent = busy
+          ? "बुन रहे हैं... Generating Voice"
+          : "🎙️ आवाज़ बनाएं • Generate Voice";
+      }
+
+      generateBtn.addEventListener("click", async () => {
+        hideBanner();
+        const rawText = scriptInput.value.trim();
+        if (!rawText) {
+          showToast("कृपया पहले कुछ लिखें!");
+          scriptInput.focus();
+          return;
+        }
+
+        const engine = engineSelect.value;
+        const snippet = rawText.replace(/\[[^\]]+\]/g, "").trim().slice(0, 42) || rawText.slice(0, 42);
+        const nowStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+
+        if (engine === "offline") {
+          speakOffline(rawText);
+          return;
+        }
+
+        setGenerating(true);
+
+        try {
+          /* 1. Free Cloud Hindi — Edge Neural via Hugging Face Gradio CDN (Zero Login) */
+          if (engine === "hf-edge") {
+            const cleanText = stripTagsForNeutralTTS(rawText);
+            if (!cleanText) throw new Error("कृपया बोलने के लिए कुछ हिंदी शब्द लिखें।");
+            const voiceId = hfEdgeVoice.value;
+            const audioUrl = await callPublicHindiSpace("innoai/Edge-TTS-Text-to-Speech", {
+              text: cleanText,
+              voiceKeyword: voiceId,
+              voiceFallback: `${voiceId} - ${voiceId.slice(0, 5)} (${voiceId.includes("Swara") || voiceId.includes("Neerja") ? "Female" : "Male"})`,
+              rate: parseInt(hfEdgeRate.value, 10) || 0,
+              pitch: parseInt(hfEdgePitch.value, 10) || 0
+            });
+
+            addTakeRecord({
+              id: Date.now(),
+              snippet,
+              label: `Edge Neural (${voiceId}) — ${snippet}`,
+              engineLabel: `Free Cloud • ${voiceId}`,
+              timeStr: nowStr,
+              audioEl: null,
+              url: audioUrl,
+              ext: "mp3"
+            });
+            showToast("आवाज़ तैयार है! Zero-login Hindi generated");
+          }
+
+          /* 2. Free Cloud AI — Kokoro / Chatterbox Hindi (Zero Login) */
+          else if (engine === "hf-ai") {
+            const spaceId = hfAiSpace.value;
+            const cleanText = stripTagsForNeutralTTS(rawText);
+            if (!cleanText) throw new Error("कृपया बोलने के लिए कुछ हिंदी शब्द लिखें।");
+            const val = parseFloat(hfExaggeration.value) || 1.0;
+
+            const audioUrl = await callPublicHindiSpace(spaceId, {
+              text: cleanText,
+              voiceKeyword: spaceId.includes("kokoro") ? hfKokoroVoice.value : "",
+              voiceFallback: hfKokoroVoice.value,
+              speed: val,
+              exaggeration: Math.min(1.0, Math.max(0.25, val * 0.7))
+            });
+
+            const shortName = spaceId.includes("kokoro") ? "Kokoro Hindi" : "Chatterbox Hindi";
+            addTakeRecord({
+              id: Date.now(),
+              snippet,
+              label: `${shortName} — ${snippet}`,
+              engineLabel: `Free AI • ${shortName}`,
+              timeStr: nowStr,
+              audioEl: null,
+              url: audioUrl,
+              ext: "wav"
+            });
+            showToast(`आवाज़ तैयार है! ${shortName} generated`);
+          }
+
+          /* 3. Direct Gemini 2.5 Flash TTS (Free Google AI Studio Key — No Phone, Full Acting/SFX) */
+          else if (engine === "gemini-direct") {
+            const apiKey = geminiApiKey.value.trim();
+            if (!apiKey) {
+              throw new Error("Paste your free Google AI Studio key (click 'Get Free Key' above — no phone needed).");
+            }
+            const style = geminiStyle.value.trim() || "Expressive natural Hindi acting";
+            const directorPrompt =
+              `Perform the following Hindi/Hinglish dialogue with ultra-realistic human emotion and acting. ` +
+              `Act out any bracketed cues like [excited], [laughs], [whispers], [sighs], [sad], [gasps], [chuckles], or [pause] naturally—do NOT pronounce the bracketed cue words aloud. ` +
+              `Style: ${style}.\n\nDialogue:\n${rawText}`;
+
+            const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${encodeURIComponent(apiKey)}`;
+            const res = await fetch(endpoint, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                contents: [{ parts: [{ text: directorPrompt }] }],
+                generationConfig: {
+                  responseModalities: ["AUDIO"],
+                  temperature: 1.0,
+                  speechConfig: {
+                    voiceConfig: {
+                      prebuiltVoiceConfig: { voiceName: geminiVoice.value }
+                    }
+                  }
+                }
+              })
+            });
+
+            const data = await res.json();
+            if (!res.ok) {
+              throw new Error(data?.error?.message || `Gemini API error (${res.status})`);
+            }
+
+            const parts = data?.candidates?.[0]?.content?.parts || [];
+            const audioPart = parts.find((p) => p.inlineData && p.inlineData.data);
+            if (!audioPart) throw new Error("Gemini did not return audio. Try again.");
+
+            const mime = audioPart.inlineData.mimeType || "audio/L16;codec=pcm;rate=24000";
+            const rateMatch = mime.match(/rate=(\d+)/i);
+            const sampleRate = rateMatch ? parseInt(rateMatch[1], 10) : 24000;
+            let audioUrl = "";
+            let ext = "wav";
+
+            if (mime.toLowerCase().includes("pcm") || mime.toLowerCase().includes("l16")) {
+              audioUrl = pcmBase64ToWavUrl(audioPart.inlineData.data, sampleRate);
+            } else {
+              const bin = atob(audioPart.inlineData.data);
+              const bytes = new Uint8Array(bin.length);
+              for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+              audioUrl = URL.createObjectURL(new Blob([bytes], { type: mime }));
+              ext = mime.includes("mpeg") || mime.includes("mp3") ? "mp3" : "wav";
+            }
+
+            addTakeRecord({
+              id: Date.now(),
+              snippet,
+              label: `Gemini Acting (${geminiVoice.value}) — ${snippet}`,
+              engineLabel: `Gemini TTS • ${geminiVoice.value}`,
+              timeStr: nowStr,
+              audioEl: null,
+              url: audioUrl,
+              ext
+            });
+            showToast("आवाज़ तैयार है! Expressive Gemini Hindi generated");
+          }
+
+          /* 4. Fish Audio s2.1-pro-free */
+          else if (engine === "fish") {
+            const url = fishEndpoint.value.trim() || "https://api.fish.audio/v1/tts";
+            const key = fishApiKey.value.trim();
+            const headers = { "Content-Type": "application/json", "model": "s2.1-pro-free" };
+            if (key) headers["Authorization"] = `Bearer ${key}`;
+
+            const res = await fetch(url, {
+              method: "POST",
+              headers,
+              body: JSON.stringify({ text: rawText, format: "mp3" })
+            });
+            if (!res.ok) throw new Error(`Fish Audio error (${res.status}). Check API key or CORS proxy.`);
+            const blob = await res.blob();
+            const audioUrl = URL.createObjectURL(blob);
+
+            addTakeRecord({
+              id: Date.now(),
+              snippet,
+              label: `Fish Audio — ${snippet}`,
+              engineLabel: "Fish Audio s2.1-pro",
+              timeStr: nowStr,
+              audioEl: null,
+              url: audioUrl,
+              ext: "mp3"
+            });
+            showToast("आवाज़ तैयार है! Fish Audio generated");
+          }
+
+          /* 5. ElevenLabs via Puter.js (Optional) */
+          else if (engine === "elevenlabs") {
+            if (!window.puter || !puter.ai || !puter.ai.txt2speech) {
+              throw new Error("Puter.js CDN not loaded.");
+            }
+            const voiceId = elCustomVoice.value.trim() || elVoice.value;
+            const audioEl = await puter.ai.txt2speech(rawText, {
+              provider: "elevenlabs",
+              model: elModel.value,
+              voice: voiceId
+            });
+
+            addTakeRecord({
+              id: Date.now(),
+              snippet,
+              label: `ElevenLabs (${elModel.value}) — ${snippet}`,
+              engineLabel: `ElevenLabs • ${elModel.value}`,
+              timeStr: nowStr,
+              audioEl,
+              url: audioEl.src || "",
+              ext: "mp3"
+            });
+            showToast("आवाज़ तैयार है! ElevenLabs generated");
+          }
+        } catch (err) {
+          const info = parseErrorInfo(err);
+          if (info.code === "auth_canceled" || /cancel/i.test(info.message)) {
+            showBanner("Sign-in canceled. Switch to Free Cloud Hindi or Gemini TTS—no phone number needed!");
+          } else {
+            showBanner(`Voice generation note: ${info.message}`);
+          }
+        } finally {
+          setGenerating(false);
+        }
+      });
+
+      /* ===== Initial Boot ===== */
+      window.addEventListener("load", () => {
+        try {
+          const savedTheme = localStorage.getItem("vaani_theme");
+          if (savedTheme === "dark") applyTheme("dark");
+          const savedKey = localStorage.getItem("vaani_gemini_key");
+          if (savedKey) geminiApiKey.value = savedKey;
+        } catch (e) {}
+        resizeWaveformCanvas();
+      });
+    })();
+  </script>
+</body>
+</html>
