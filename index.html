@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Vaani • वाणी — All-in-One Handmade Hindi Voice &amp; SFX Studio</title>
 
-  <!-- Crisp Fonts: Google Sans fallback + Noto Sans Devanagari + Plus Jakarta Sans + Caveat -->
+  <!-- Fonts: Google Sans fallback + Noto Sans Devanagari + Plus Jakarta Sans + Caveat -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <style>
-    /* ===== Global Reset ===== */
+    /* ===== Global Reset (User Spec) ===== */
     * {
       margin: 0;
       padding: 0;
@@ -25,7 +25,6 @@
       scroll-behavior: smooth;
     }
 
-    /* Remove tap highlight (mobile) */
     input,
     textarea,
     button,
@@ -34,7 +33,6 @@
       -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
     }
 
-    /* Remove ugly focus outlines */
     a:focus,
     a:visited,
     a:active {
@@ -47,55 +45,61 @@
       width: 100%;
     }
 
-    /* ===== Handmade Indian Folk-Art Design Tokens ===== */
+    /* ===== Handmade Indian Folk-Art Palette Tokens ===== */
     :root {
-      /* Light Mode: Khadi Paper */
+      /* Light Theme: Warm Khadi Parchment */
       --bg-canvas: #F4ECE0;
       --bg-card: #FAF5EC;
       --bg-inset: #EDE3D3;
-      --bg-paper-input: #FBF7F0;
-      --ink: #221B15;
-      --ink-muted: #655648;
-      --border-ink: #221B15;
-      --shadow-ink: #221B15;
+      --bg-input: #FCF8F1;
+      --ink: #1E1814;
+      --ink-muted: #645547;
+      --border-ink: #1E1814;
+      --shadow-ink: #1E1814;
+
       --terracotta: #B84A24;
-      --terracotta-deep: #963919;
+      --terracotta-deep: #963818;
       --haldi: #C98A1C;
       --indigo: #1D324A;
       --peepal: #294A3E;
+
       --ruled-line: rgba(184, 74, 36, 0.14);
-      --tint-err: rgba(184, 74, 36, 0.11);
-      --tint-ok: rgba(41, 74, 62, 0.12);
+      --tint-err: rgba(184, 74, 36, 0.12);
+      --tint-ok: rgba(41, 74, 62, 0.13);
       --tint-info: rgba(29, 50, 74, 0.09);
-      --shadow-stamp: 3px 3px 0px var(--shadow-ink);
+
+      --shadow-stamp: 2px 3px 0px var(--shadow-ink);
       --shadow-stamp-sm: 2px 2px 0px var(--shadow-ink);
-      --radius-card: 16px 19px 15px 18px;
-      --radius-btn: 13px 16px 12px 15px;
-      --radius-pill: 20px 17px 21px 16px;
-      --grain-opacity: 0.05;
+      --radius-card: 14px 18px 15px 17px;
+      --radius-btn: 12px 15px 11px 14px;
+      --radius-pill: 18px 15px 19px 14px;
+      --grain-opacity: 0.055;
     }
 
-    /* Dark Mode: Raatri Ink (AMOLED Black & Warm Charcoal) */
+    /* Dark Theme: Raatri (Pure AMOLED Black + Matte Charcoal) */
     [data-theme="dark"] {
       --bg-canvas: #000000;
-      --bg-card: #12100E;
-      --bg-inset: #181512;
-      --bg-paper-input: #0D0B09;
-      --ink: #EDE3D3;
+      --bg-card: #111111;
+      --bg-inset: #181614;
+      --bg-input: #0B0A09;
+      --ink: #F2E8D8;
       --ink-muted: #A99B89;
-      --border-ink: #3D342C;
-      --shadow-ink: #000000;
-      --terracotta: #D4653E;
-      --terracotta-deep: #B54F2C;
-      --haldi: #DDA132;
-      --indigo: #2B4866;
-      --peepal: #356050;
-      --ruled-line: rgba(221, 161, 50, 0.13);
-      --tint-err: rgba(212, 101, 62, 0.16);
-      --tint-ok: rgba(53, 96, 80, 0.22);
-      --tint-info: rgba(43, 72, 102, 0.22);
-      --shadow-stamp: 3px 3px 0px #27201A;
-      --shadow-stamp-sm: 2px 2px 0px #27201A;
+      --border-ink: #3E352D;
+      --shadow-ink: #27201A;
+
+      --terracotta: #D46238;
+      --terracotta-deep: #B54E28;
+      --haldi: #E0A432;
+      --indigo: #294664;
+      --peepal: #335F4E;
+
+      --ruled-line: rgba(224, 164, 50, 0.13);
+      --tint-err: rgba(212, 98, 56, 0.17);
+      --tint-ok: rgba(51, 95, 78, 0.24);
+      --tint-info: rgba(41, 70, 100, 0.24);
+
+      --shadow-stamp: 2px 3px 0px var(--shadow-ink);
+      --shadow-stamp-sm: 2px 2px 0px var(--shadow-ink);
       --grain-opacity: 0.035;
     }
 
@@ -107,7 +111,7 @@
       line-height: 1.45;
     }
 
-    /* Procedural SVG Khadi Paper Grain Overlay */
+    /* Inline SVG Khadi Paper Grain Overlay */
     body::before {
       content: "";
       position: fixed;
@@ -118,12 +122,13 @@
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='khadi'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23khadi)'/%3E%3C/svg%3E");
     }
 
-    /* ===== Mobile-Safe 100dvh App Shell ===== */
+    /* ===== Mobile-Safe App Shell (100dvh / 100svh + Safe Areas) ===== */
     .app-shell {
       position: relative;
       z-index: 1;
       width: 100%;
       height: 100vh;
+      height: 100svh;
       height: 100dvh;
       display: flex;
       flex-direction: column;
@@ -132,12 +137,12 @@
       padding-right: env(safe-area-inset-right, 0px);
     }
 
-    /* ===== Top Header ===== */
+    /* ===== Fixed-in-Flex Top Header ===== */
     .top-header {
       flex-shrink: 0;
       background-color: var(--bg-card);
       border-bottom: 1.5px solid var(--border-ink);
-      padding-top: max(12px, env(safe-area-inset-top));
+      padding-top: max(11px, env(safe-area-inset-top));
       padding-bottom: 11px;
       padding-left: 16px;
       padding-right: 16px;
@@ -149,7 +154,7 @@
       z-index: 10;
     }
 
-    /* Woodblock Terracotta & Haldi Stitch Trim */
+    /* Hand-inked Terracotta & Haldi Folk Border Trim */
     .top-header::after {
       content: "";
       position: absolute;
@@ -160,10 +165,10 @@
       pointer-events: none;
       background: repeating-linear-gradient(
         90deg,
-        var(--terracotta) 0 11px,
-        transparent 11px 16px,
-        var(--haldi) 16px 23px,
-        transparent 23px 28px
+        var(--terracotta) 0 12px,
+        transparent 12px 17px,
+        var(--haldi) 17px 24px,
+        transparent 24px 29px
       );
     }
 
@@ -175,13 +180,13 @@
     }
 
     .brand-seal {
-      width: 42px;
-      height: 42px;
+      width: 41px;
+      height: 41px;
       flex-shrink: 0;
       background-color: var(--terracotta);
       color: #FAF5EC;
       border: 1.5px solid var(--border-ink);
-      border-radius: 52% 48% 54% 46% / 47% 53% 47% 53%;
+      border-radius: 52% 48% 55% 45% / 46% 54% 46% 54%;
       box-shadow: var(--shadow-stamp-sm);
       display: flex;
       align-items: center;
@@ -204,12 +209,11 @@
 
     .brand-name .devanagari {
       color: var(--terracotta);
-      font-weight: 700;
-      font-size: 1.18rem;
+      font-size: 1.16rem;
     }
 
     .brand-sub {
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       color: var(--ink-muted);
       white-space: nowrap;
       overflow: hidden;
@@ -224,9 +228,9 @@
     }
 
     .hdr-btn {
-      min-height: 38px;
+      min-height: 37px;
       padding: 6px 11px;
-      background-color: var(--bg-paper-input);
+      background-color: var(--bg-input);
       color: var(--ink);
       border: 1.5px solid var(--border-ink);
       border-radius: var(--radius-pill);
@@ -250,22 +254,12 @@
       box-shadow: none;
     }
 
-    .hdr-btn.accent-peepal {
+    .hdr-btn.peepal {
       background-color: var(--peepal);
       color: #FAF5EC;
     }
 
-    .hdr-btn-text-hide-xs {
-      display: none;
-    }
-
-    @media (min-width: 520px) {
-      .hdr-btn-text-hide-xs {
-        display: inline;
-      }
-    }
-
-    /* ===== Scrollable Main Workspace ===== */
+    /* ===== Independently Scrollable Middle Workspace ===== */
     .workspace {
       flex: 1;
       min-height: 0;
@@ -273,7 +267,7 @@
       overflow-x: hidden;
       -webkit-overflow-scrolling: touch;
       overscroll-behavior: contain;
-      padding: 16px 14px 24px;
+      padding: 16px 14px 26px;
     }
 
     .studio-grid {
@@ -287,10 +281,10 @@
 
     @media (min-width: 900px) {
       .workspace {
-        padding: 20px 24px 24px;
+        padding: 20px 24px 26px;
       }
       .studio-grid {
-        grid-template-columns: 1.12fr 0.96fr;
+        grid-template-columns: 1.1fr 0.98fr;
         align-items: start;
         gap: 20px;
       }
@@ -303,7 +297,7 @@
       min-width: 0;
     }
 
-    /* ===== Handmade Folk-Art Craft Cards ===== */
+    /* ===== Handmade Folk-Art Cards ===== */
     .craft-card {
       background-color: var(--bg-card);
       border: 1.5px solid var(--border-ink);
@@ -314,11 +308,11 @@
       overflow: hidden;
     }
 
-    .corner-lotus {
+    .corner-motif {
       position: absolute;
       top: 8px;
       right: 10px;
-      opacity: 0.15;
+      opacity: 0.14;
       pointer-events: none;
       color: var(--terracotta);
     }
@@ -353,20 +347,20 @@
 
     .hand-note {
       font-family: "Caveat", cursive;
-      font-size: 1.05rem;
+      font-size: 1.06rem;
       font-weight: 700;
       color: var(--haldi);
       white-space: nowrap;
     }
 
-    /* Decorative Ink Lotus Divider */
+    /* Hand-drawn Lotus Divider */
     .lotus-divider {
       display: flex;
       align-items: center;
       gap: 10px;
       margin: 12px 0;
       color: var(--terracotta);
-      opacity: 0.72;
+      opacity: 0.78;
     }
 
     .lotus-divider::before,
@@ -382,7 +376,7 @@
       opacity: 0.35;
     }
 
-    /* ===== Acting Presets ===== */
+    /* ===== Script Pad: Presets, Ruled Textarea & Emotion Stamps ===== */
     .preset-row {
       display: flex;
       flex-wrap: wrap;
@@ -396,7 +390,7 @@
       font-size: 0.8rem;
       font-weight: 600;
       color: var(--ink);
-      background-color: var(--bg-paper-input);
+      background-color: var(--bg-input);
       border: 1.5px solid var(--border-ink);
       border-radius: var(--radius-btn);
       box-shadow: var(--shadow-stamp-sm);
@@ -413,17 +407,16 @@
       color: #FAF5EC;
     }
 
-    /* ===== Ruled Khadi Textarea ===== */
     .script-area {
       width: 100%;
-      min-height: 168px;
-      max-height: 310px;
+      min-height: 170px;
+      max-height: 320px;
       resize: vertical;
       padding: 12px 14px;
       font-size: 0.96rem;
       line-height: 1.75;
       color: var(--ink);
-      background-color: var(--bg-paper-input);
+      background-color: var(--bg-input);
       background-image: repeating-linear-gradient(
         to bottom,
         transparent 0px,
@@ -456,6 +449,7 @@
       display: flex;
       align-items: center;
       gap: 6px;
+      flex-wrap: wrap;
     }
 
     .sm-btn {
@@ -464,7 +458,7 @@
       font-size: 0.75rem;
       font-weight: 600;
       color: var(--ink);
-      background-color: var(--bg-paper-input);
+      background-color: var(--bg-input);
       border: 1.5px solid var(--border-ink);
       border-radius: 10px 12px 9px 11px;
       display: inline-flex;
@@ -477,7 +471,11 @@
       background-color: var(--bg-inset);
     }
 
-    /* ===== Emotion & SFX Stamps ===== */
+    .sm-btn.terracotta {
+      background-color: var(--terracotta);
+      color: #FAF5EC;
+    }
+
     .stamps-label-row {
       display: flex;
       align-items: center;
@@ -501,7 +499,7 @@
       font-size: 0.78rem;
       font-weight: 600;
       color: var(--ink);
-      background-color: var(--bg-paper-input);
+      background-color: var(--bg-input);
       border: 1.5px dashed var(--terracotta);
       border-radius: 10px 12px 9px 11px;
       cursor: pointer;
@@ -518,7 +516,7 @@
       transform: scale(0.96);
     }
 
-    /* ===== Form Controls & Engine Panels ===== */
+    /* ===== Voice Engine Controls & Status Pills ===== */
     .field {
       display: flex;
       flex-direction: column;
@@ -567,7 +565,7 @@
       padding: 8px 11px;
       font-size: 0.85rem;
       color: var(--ink);
-      background-color: var(--bg-paper-input);
+      background-color: var(--bg-input);
       border: 1.5px solid var(--border-ink);
       border-radius: 11px 13px 10px 12px;
       outline: none;
@@ -596,7 +594,7 @@
       font-size: 0.76rem;
       font-weight: 700;
       color: var(--ink);
-      background-color: var(--bg-paper-input);
+      background-color: var(--bg-input);
       border: 1.5px solid var(--border-ink);
       border-radius: 10px;
       display: inline-flex;
@@ -632,7 +630,7 @@
       font-weight: 600;
       color: var(--ink);
       cursor: pointer;
-      margin-top: 4px;
+      margin-top: 6px;
     }
 
     .check-row input[type="checkbox"] {
@@ -640,6 +638,7 @@
       height: 17px;
       accent-color: var(--terracotta);
       cursor: pointer;
+      flex-shrink: 0;
     }
 
     .engine-panel {
@@ -655,10 +654,84 @@
       display: block;
     }
 
+    /* Pre-Connected Status Pill */
+    .status-pill-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .connected-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      background-color: var(--peepal);
+      color: #FAF5EC;
+      border: 1.5px solid var(--border-ink);
+      border-radius: var(--radius-pill);
+      font-size: 0.74rem;
+      font-weight: 700;
+      box-shadow: 1px 2px 0px var(--shadow-ink);
+    }
+
+    .connected-host {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      word-break: break-all;
+    }
+
+    /* Collapsible Proxy Settings Details */
+    .proxy-details {
+      margin-top: 11px;
+      background-color: var(--bg-input);
+      border: 1.5px dashed var(--border-ink);
+      border-radius: 11px 13px 10px 12px;
+      overflow: hidden;
+    }
+
+    .proxy-details summary {
+      list-style: none;
+      padding: 9px 11px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      user-select: none;
+    }
+
+    .proxy-details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .proxy-details summary .chev {
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .proxy-details[open] summary .chev {
+      transform: rotate(180deg);
+    }
+
+    .proxy-details-body {
+      padding: 0 11px 11px;
+      border-top: 1px dashed var(--border-ink);
+      padding-top: 10px;
+    }
+
     .compact-note {
       margin-top: 10px;
       padding: 9px 11px;
-      background-color: var(--bg-paper-input);
+      background-color: var(--bg-input);
       border: 1.5px solid var(--border-ink);
       border-left: 4px solid var(--haldi);
       border-radius: 8px 12px 12px 8px;
@@ -671,6 +744,11 @@
       color: var(--ink);
     }
 
+    .compact-note code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.74rem;
+    }
+
     /* ElevenLabs v3 3-Step Stability Selector */
     .step-row {
       display: grid;
@@ -680,11 +758,11 @@
 
     .step-pill {
       min-height: 36px;
-      padding: 6px 6px;
+      padding: 6px;
       font-size: 0.76rem;
       font-weight: 700;
       color: var(--ink);
-      background-color: var(--bg-paper-input);
+      background-color: var(--bg-input);
       border: 1.5px solid var(--border-ink);
       border-radius: 10px;
       cursor: pointer;
@@ -701,7 +779,7 @@
       display: none;
       margin-top: 10px;
       padding: 9px 10px;
-      background-color: var(--bg-paper-input);
+      background-color: var(--bg-input);
       border: 1.5px solid var(--border-ink);
       border-radius: 10px;
     }
@@ -734,7 +812,7 @@
       transition: width 0.18s linear;
     }
 
-    /* ===== Inline Status / Error Banner Above Generate ===== */
+    /* ===== Inline Status / Error Banner ===== */
     .status-banner {
       display: none;
       margin-top: 12px;
@@ -786,10 +864,6 @@
       background-color: var(--indigo);
     }
 
-    .banner-action-btn.terracotta {
-      background-color: var(--terracotta);
-    }
-
     /* ===== Primary Generate CTA ===== */
     .generate-btn {
       width: 100%;
@@ -821,7 +895,7 @@
     }
 
     .generate-btn:disabled {
-      opacity: 0.75;
+      opacity: 0.78;
       cursor: wait;
     }
 
@@ -843,12 +917,12 @@
       to { transform: rotate(360deg); }
     }
 
-    /* ===== Recent Takes Card ===== */
+    /* ===== Recent Takes List ===== */
     .takes-list {
       display: flex;
       flex-direction: column;
       gap: 8px;
-      max-height: 250px;
+      max-height: 255px;
       overflow-y: auto;
     }
 
@@ -865,7 +939,7 @@
       justify-content: space-between;
       gap: 10px;
       padding: 9px 11px;
-      background-color: var(--bg-paper-input);
+      background-color: var(--bg-input);
       border: 1.5px solid var(--border-ink);
       border-radius: 12px 14px 11px 13px;
       cursor: pointer;
@@ -933,7 +1007,7 @@
       color: #FAF5EC;
     }
 
-    /* ===== Fixed Bottom Audio Player Bar ===== */
+    /* ===== Fixed Bottom Audio Player Dock (Safe-Area Padded) ===== */
     .player-dock {
       flex-shrink: 0;
       background-color: var(--bg-card);
@@ -953,7 +1027,7 @@
       height: 44px;
       flex-shrink: 0;
       border-radius: 50%;
-      background-color: var(--indigo);
+      background-color: var(--terracotta);
       color: #FAF5EC;
       border: 1.5px solid var(--border-ink);
       box-shadow: var(--shadow-stamp-sm);
@@ -961,6 +1035,10 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
+    }
+
+    .play-btn:hover:not(:disabled) {
+      background-color: var(--terracotta-deep);
     }
 
     .play-btn:disabled {
@@ -993,7 +1071,7 @@
 
     .player-badge {
       display: none;
-      padding: 1px 6px;
+      padding: 1px 7px;
       border-radius: 6px;
       background-color: var(--peepal);
       color: #FAF5EC;
@@ -1019,7 +1097,7 @@
       flex-shrink: 0;
     }
 
-    /* Interactive 48-Bar Clickable & Draggable Ink Scrubber */
+    /* Interactive 48-Bar Clickable & Draggable Handmade Ink Scrubber */
     .wave-scrubber {
       width: 100%;
       height: 28px;
@@ -1035,7 +1113,7 @@
       flex: 1;
       border-radius: 3px;
       background-color: var(--border-ink);
-      opacity: 0.25;
+      opacity: 0.24;
       transition: height 0.12s ease, background-color 0.12s ease, opacity 0.12s ease;
     }
 
@@ -1052,13 +1130,13 @@
     }
 
     .dock-btn {
-      min-width: 40px;
+      min-width: 42px;
       height: 38px;
       padding: 0 9px;
       font-size: 0.76rem;
       font-weight: 700;
       color: var(--ink);
-      background-color: var(--bg-paper-input);
+      background-color: var(--bg-input);
       border: 1.5px solid var(--border-ink);
       border-radius: 10px 12px 9px 11px;
       display: inline-flex;
@@ -1072,12 +1150,12 @@
       cursor: not-allowed;
     }
 
-    /* ===== Proxy Setup Modal ===== */
+    /* ===== Proxy Setup Reference Modal ===== */
     .modal-backdrop {
       position: fixed;
       inset: 0;
       z-index: 80;
-      background-color: rgba(15, 11, 8, 0.72);
+      background-color: rgba(14, 10, 7, 0.74);
       display: none;
       align-items: center;
       justify-content: center;
@@ -1095,7 +1173,7 @@
       background-color: var(--bg-card);
       border: 1.5px solid var(--border-ink);
       border-radius: var(--radius-card);
-      box-shadow: 5px 5px 0px var(--shadow-ink);
+      box-shadow: 4px 5px 0px var(--shadow-ink);
       display: flex;
       flex-direction: column;
       overflow: hidden;
@@ -1119,9 +1197,24 @@
       min-height: 0;
     }
 
+    .modal-default-badge {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 9px 12px;
+      margin-bottom: 12px;
+      background-color: var(--tint-ok);
+      border: 1.5px solid var(--peepal);
+      border-radius: 11px;
+      font-size: 0.79rem;
+      color: var(--ink);
+    }
+
     .steps-ol {
       margin: 0 0 14px 18px;
-      font-size: 0.82rem;
+      font-size: 0.81rem;
       line-height: 1.6;
       color: var(--ink);
     }
@@ -1134,7 +1227,8 @@
       background-color: var(--bg-inset);
       padding: 1px 5px;
       border-radius: 5px;
-      font-size: 0.78rem;
+      font-size: 0.77rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     }
 
     .tab-bar {
@@ -1157,7 +1251,7 @@
       font-size: 0.77rem;
       font-weight: 700;
       color: var(--ink);
-      background-color: var(--bg-paper-input);
+      background-color: var(--bg-input);
       border: 1.5px solid var(--border-ink);
       border-radius: 9px;
       cursor: pointer;
@@ -1169,7 +1263,7 @@
     }
 
     .code-pre {
-      background-color: var(--bg-paper-input);
+      background-color: var(--bg-input);
       color: var(--ink);
       border: 1.5px solid var(--border-ink);
       border-radius: 11px;
@@ -1179,7 +1273,7 @@
       line-height: 1.52;
       overflow-x: auto;
       white-space: pre;
-      max-height: 310px;
+      max-height: 300px;
       overflow-y: auto;
     }
 
@@ -1218,8 +1312,8 @@
     <header class="top-header">
       <div class="brand-block">
         <div class="brand-seal" aria-hidden="true">
-          <!-- Hand-drawn Diya / Kalash Sound Emblem -->
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <!-- Bespoke Hand-Drawn Diya / Lotus Sound Mark -->
+          <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 3.2c1.8 2.4 2.8 4.4 2.8 6.1a2.8 2.8 0 1 1-5.6 0c0-1.7 1-3.7 2.8-6.1Z"/>
             <path d="M4.2 13.8c1.9 3.6 4.7 5.2 7.8 5.2s5.9-1.6 7.8-5.2c-2.5.8-5.1 1.2-7.8 1.2s-5.3-.4-7.8-1.2Z"/>
             <path d="M8.5 21h7"/>
@@ -1227,15 +1321,22 @@
         </div>
         <div class="brand-copy">
           <h1 class="brand-name">Vaani <span class="devanagari">• वाणी</span></h1>
-          <p class="brand-sub">All-in-One Hindi Expressive Voice &amp; SFX Studio</p>
+          <p class="brand-sub">All-in-One Handmade Hindi Voice &amp; SFX Studio</p>
         </div>
       </div>
 
       <div class="header-actions">
-        <button id="openProxyModalBtn" class="hdr-btn accent-peepal" type="button" title="Free Vercel Proxy Code for Edge &amp; Fish TTS">
-          <!-- Wrench SVG -->
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76Z"/>
+        <button id="openProxyModalBtn" class="hdr-btn peepal" type="button" title="Proxy Server Reference &amp; Code">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="4" y1="21" x2="4" y2="14"/>
+            <line x1="4" y1="10" x2="4" y2="3"/>
+            <line x1="12" y1="21" x2="12" y2="12"/>
+            <line x1="12" y1="8" x2="12" y2="3"/>
+            <line x1="20" y1="21" x2="20" y2="16"/>
+            <line x1="20" y1="12" x2="20" y2="3"/>
+            <line x1="1" y1="14" x2="7" y2="14"/>
+            <line x1="9" y1="8" x2="15" y2="8"/>
+            <line x1="17" y1="16" x2="23" y2="16"/>
           </svg>
           <span>Proxy Setup</span>
         </button>
@@ -1249,14 +1350,14 @@
       </div>
     </header>
 
-    <!-- ===== Scrollable Main Workspace ===== -->
+    <!-- ===== Independently Scrollable Workspace ===== -->
     <main class="workspace">
       <div class="studio-grid">
         <!-- LEFT COLUMN: Script Pad + Emotion Stamps + Recent Takes -->
         <div class="col-stack">
           <section class="craft-card">
-            <!-- Hand-drawn Folk Corner Lotus SVG -->
-            <svg class="corner-lotus" width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6">
+            <!-- Hand-drawn Folk Geometric Lotus Corner -->
+            <svg class="corner-motif" width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6">
               <path d="M24 5L43 24L24 43L5 24Z"/>
               <circle cx="24" cy="24" r="6"/>
               <path d="M24 11v4M24 33v4M11 24h4M33 24h4"/>
@@ -1264,8 +1365,8 @@
 
             <div class="card-head">
               <div class="card-head-left">
-                <!-- Quill Pen SVG -->
-                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="var(--terracotta)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <!-- Quill / Pen SVG -->
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--terracotta)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5Z"/>
                   <line x1="16" y1="8" x2="2" y2="22"/>
                   <line x1="17.5" y1="15" x2="9" y2="15"/>
@@ -1275,15 +1376,15 @@
               <span class="hand-note">Hindi &amp; Hinglish</span>
             </div>
 
-            <!-- 4 Quick Acting Presets -->
+            <!-- 4 One-Tap Vivid Hindi Presets -->
             <div class="preset-row" id="presetRow">
-              <button type="button" class="preset-pill active" data-preset="magic">वाह! अद्भुत</button>
-              <button type="button" class="preset-pill" data-preset="secret">शश्श... चुप!</button>
-              <button type="button" class="preset-pill" data-preset="comedy">हँसी-मज़ाक</button>
-              <button type="button" class="preset-pill" data-preset="emotional">भावुक पल</button>
+              <button type="button" class="preset-pill active" data-preset="wah">वाह! अद्भुत</button>
+              <button type="button" class="preset-pill" data-preset="shush">शश्श... चुप!</button>
+              <button type="button" class="preset-pill" data-preset="laugh">हँसी-मज़ाक</button>
+              <button type="button" class="preset-pill" data-preset="story">भावुक कहानी</button>
             </div>
 
-            <!-- Ruled Khadi-Paper Textarea -->
+            <!-- Ruled Handmade Parchment Textarea -->
             <textarea id="scriptInput" class="script-area" placeholder="यहाँ अपनी हिंदी या Hinglish स्क्रिप्ट लिखें...">[excited] वाह! ये तो सच में कमाल हो गया! [pause] [whispers] अरे धीरे बोलो, वरना सब सुन लेंगे... [laughs] हाहा, मज़ाक कर रहा हूँ यार!</textarea>
 
             <div class="script-toolbar">
@@ -1307,7 +1408,7 @@
               </div>
             </div>
 
-            <!-- Hand-drawn Ink Lotus Divider -->
+            <!-- Hand-drawn Lotus Divider -->
             <div class="lotus-divider" aria-hidden="true">
               <svg width="24" height="14" viewBox="0 0 28 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M14 2c2 3 3 5.5 3 8.5H11c0-3 1-5.5 3-8.5Z"/>
@@ -1335,7 +1436,7 @@
             </div>
           </section>
 
-          <!-- Recent Takes History Card -->
+          <!-- Recent Takes Card -->
           <section class="craft-card">
             <div class="card-head">
               <div class="card-head-left">
@@ -1351,67 +1452,68 @@
               </div>
             </div>
             <div id="takesList" class="takes-list">
-              <div class="takes-empty">अभी कोई आवाज़ नहीं बनी — दाईं ओर से इंजन चुनकर "आवाज़ बनाएं" दबाएँ।</div>
+              <div class="takes-empty">अभी कोई आवाज़ नहीं बनी — ऊपर "आवाज़ बनाएं" दबाकर तुरंत शुरू करें।</div>
             </div>
           </section>
         </div>
 
-        <!-- RIGHT COLUMN: All-in-One 6-Engine Studio Controls -->
+        <!-- RIGHT COLUMN: Voice Engine Controls -->
         <div class="col-stack">
           <section class="craft-card">
             <div class="card-head">
               <div class="card-head-left">
-                <!-- Tanpura / Studio Mic Doodle SVG -->
+                <!-- Hand-drawn Sound Wave SVG -->
                 <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="var(--terracotta)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
-                  <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
-                  <line x1="12" y1="19" x2="12" y2="22"/>
-                  <line x1="8.5" y1="22" x2="15.5" y2="22"/>
+                  <path d="M2 12h2"/>
+                  <path d="M6 8v8"/>
+                  <path d="M10 4v16"/>
+                  <path d="M14 7v10"/>
+                  <path d="M18 9v6"/>
+                  <path d="M22 12h-2"/>
                 </svg>
-                <h2 class="card-title">स्वर यंत्र <span class="accent">• 6-in-1 Engine</span></h2>
+                <h2 class="card-title">स्वर यंत्र <span class="accent">• Voice Engine</span></h2>
               </div>
-              <span class="hand-note">0 phone needed</span>
+              <span class="hand-note">ready to speak</span>
             </div>
 
             <div class="field">
-              <label for="engineSelect" class="field-label">Select Voice Synthesis Engine</label>
+              <label for="engineSelect" class="field-label">Select Synthesis Engine (Zero Phone Verification)</label>
               <select id="engineSelect" class="craft-select">
-                <option value="gemini" selected>Gemini 2.5 TTS (Best Hindi Acting &amp; SFX • Free Key)</option>
-                <option value="edge-proxy">Edge Neural TTS (Unlimited • Chrome/Brave via Vercel Proxy)</option>
-                <option value="elevenlabs">ElevenLabs Direct (Best SFX eleven_v3 • Email/Google)</option>
-                <option value="fish-proxy">Fish Audio s2.1-pro-free (Hindi + SFX via Vercel Proxy)</option>
-                <option value="piper-wasm">Piper Offline AI (WASM • 100% Serverless &amp; Unlimited)</option>
-                <option value="native">Browser Native Hindi (0 Login • Instant Offline Unlimited)</option>
+                <option value="edge" selected>Edge Neural TTS (Pre-Connected • Zero Login • Unlimited)</option>
+                <option value="gemini">Gemini 2.5 TTS (Best Hindi Acting &amp; SFX • Free Google Key)</option>
+                <option value="elevenlabs">ElevenLabs Direct (Email/Google • No Phone)</option>
+                <option value="fish">Fish Audio s2.1-pro-free (Hindi + SFX via Pre-Connected Proxy)</option>
+                <option value="piper">Piper Offline AI (100% Browser WASM • Unlimited)</option>
+                <option value="native">Browser Native Hindi (0 Login • 100% Offline)</option>
               </select>
             </div>
 
-            <!-- ===== PANEL 1: Edge Neural TTS (via Vercel Proxy) ===== -->
-            <div id="panel-edge-proxy" class="engine-panel">
-              <div class="field">
-                <label for="edgeProxyUrl" class="field-label">
-                  <span>Vercel Proxy Base URL</span>
-                  <span class="field-link" id="openProxyFromEdge">Get Free Proxy Code</span>
-                </label>
-                <div class="input-action-row">
-                  <input id="edgeProxyUrl" type="url" class="craft-input" placeholder="https://your-proxy.vercel.app" autocomplete="off" />
-                  <button type="button" id="testProxyBtn" class="sq-btn indigo">Test Proxy</button>
-                </div>
+            <!-- ===== ENGINE 1: EDGE NEURAL TTS (DEFAULT & PRE-CONNECTED) ===== -->
+            <div id="panel-edge" class="engine-panel active">
+              <div class="status-pill-row">
+                <span class="connected-pill">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"/>
+                  </svg>
+                  Pre-Connected • Ready
+                </span>
+                <span id="edgeHostReadout" class="connected-host">vaani-tts-flax.vercel.app</span>
               </div>
 
               <div class="field">
-                <label for="edgeVoiceSelect" class="field-label">Microsoft Neural Indian Voice</label>
+                <label for="edgeVoiceSelect" class="field-label">Indian Neural Voice (MP3 Download)</label>
                 <select id="edgeVoiceSelect" class="craft-select">
-                  <option value="hi-IN-SwaraNeural">hi-IN-SwaraNeural (Swara — Hindi Female, Expressive)</option>
-                  <option value="hi-IN-MadhurNeural">hi-IN-MadhurNeural (Madhur — Hindi Male, Natural)</option>
-                  <option value="en-IN-NeerjaExpressiveNeural">en-IN-NeerjaExpressiveNeural (Indian English Female)</option>
-                  <option value="en-IN-NeerjaNeural">en-IN-NeerjaNeural (Indian English Female)</option>
-                  <option value="en-IN-PrabhatNeural">en-IN-PrabhatNeural (Indian English Male)</option>
-                  <option value="bn-IN-TanishaaNeural">bn-IN-TanishaaNeural (Bengali India Female)</option>
-                  <option value="mr-IN-AarohiNeural">mr-IN-AarohiNeural (Marathi Female)</option>
-                  <option value="gu-IN-DhwaniNeural">gu-IN-DhwaniNeural (Gujarati Female)</option>
-                  <option value="ta-IN-PallaviNeural">ta-IN-PallaviNeural (Tamil Female)</option>
-                  <option value="te-IN-ShrutiNeural">te-IN-ShrutiNeural (Telugu Female)</option>
-                  <option value="ur-IN-GulNeural">ur-IN-GulNeural (Urdu India Female)</option>
+                  <option value="hi-IN-SwaraNeural" selected>hi-IN-SwaraNeural — Swara (Hindi Female)</option>
+                  <option value="hi-IN-MadhurNeural">hi-IN-MadhurNeural — Madhur (Hindi Male)</option>
+                  <option value="en-IN-NeerjaExpressiveNeural">en-IN-NeerjaExpressiveNeural — Neerja Expressive (Indian English)</option>
+                  <option value="en-IN-PrabhatNeural">en-IN-PrabhatNeural — Prabhat (Indian English Male)</option>
+                  <option value="bn-IN-TanishaaNeural">bn-IN-TanishaaNeural — Tanishaa (Bengali Female)</option>
+                  <option value="ta-IN-PallaviNeural">ta-IN-PallaviNeural — Pallavi (Tamil Female)</option>
+                  <option value="te-IN-ShrutiNeural">te-IN-ShrutiNeural — Shruti (Telugu Female)</option>
+                  <option value="mr-IN-AarohiNeural">mr-IN-AarohiNeural — Aarohi (Marathi Female)</option>
+                  <option value="gu-IN-DhwaniNeural">gu-IN-DhwaniNeural — Dhwani (Gujarati Female)</option>
+                  <option value="ur-IN-GulNeural">ur-IN-GulNeural — Gul (Urdu India Female)</option>
+                  <option value="kn-IN-SapnaNeural">kn-IN-SapnaNeural — Sapna (Kannada Female)</option>
                 </select>
               </div>
 
@@ -1422,31 +1524,50 @@
                 </div>
                 <div class="field">
                   <label for="edgePitch" class="field-label">Pitch: <span id="edgePitchVal">+0Hz</span></label>
-                  <input id="edgePitch" type="range" min="-50" max="50" step="2" value="0" class="craft-range" />
+                  <input id="edgePitch" type="range" min="-30" max="30" step="2" value="0" class="craft-range" />
                 </div>
               </div>
 
               <label class="check-row">
-                <input id="edgeStripTags" type="checkbox" checked />
-                <span>Strip [emotion] tags before speaking</span>
+                <input id="edgeAutoClean" type="checkbox" checked />
+                <span>Auto-clean [emotion] tags so Edge doesn't read them aloud</span>
               </label>
 
-              <div class="compact-note">
-                <strong>Chrome / Brave / Mobile:</strong> Calls <code>POST /api/edge-tts</code> on your free Vercel proxy for unlimited Swara &amp; Madhur <code>.mp3</code> downloads. If you are already using <strong>Microsoft Edge</strong> without a proxy, switch to <strong>Browser Native Hindi</strong> for instant Swara/Madhur.
-              </div>
+              <!-- Collapsible Proxy Server Settings (Pre-Connected by Default) -->
+              <details class="proxy-details" id="proxyDetailsBox">
+                <summary>
+                  <span>Proxy Server Settings (Already Connected)</span>
+                  <svg class="chev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="6 9 12 15 18 9"/>
+                  </svg>
+                </summary>
+                <div class="proxy-details-body">
+                  <div class="field">
+                    <label for="proxyUrlInput" class="field-label">
+                      <span>Vercel Proxy Base URL</span>
+                      <span class="field-link" id="openProxyFromDetails">View Proxy Code</span>
+                    </label>
+                    <input id="proxyUrlInput" type="url" class="craft-input" value="https://vaani-tts-flax.vercel.app" placeholder="https://vaani-tts-flax.vercel.app" autocomplete="off" />
+                  </div>
+                  <div class="btn-row-sm" style="margin-top:8px;">
+                    <button type="button" id="testProxyBtn" class="sm-btn" style="background-color:var(--indigo); color:#FAF5EC;">Test Proxy</button>
+                    <button type="button" id="resetProxyBtn" class="sm-btn">Reset Default</button>
+                  </div>
+                </div>
+              </details>
             </div>
 
-            <!-- ===== PANEL 2: Gemini 2.5 TTS (DEFAULT) ===== -->
-            <div id="panel-gemini" class="engine-panel active">
+            <!-- ===== ENGINE 2: GEMINI 2.5 TTS ===== -->
+            <div id="panel-gemini" class="engine-panel">
               <div class="field">
                 <label for="geminiKeyInput" class="field-label">
                   <span>Google AI Studio API Key (No Phone)</span>
                   <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" class="field-link">Get Free Key</a>
                 </label>
                 <div class="input-action-row">
-                  <input id="geminiKeyInput" type="password" class="craft-input" placeholder="Paste AIza... key (saved locally)" autocomplete="off" />
-                  <button type="button" id="toggleGeminiKey" class="sq-btn" title="Show or Hide Key">Show</button>
-                  <button type="button" id="clearGeminiKey" class="sq-btn" title="Clear Key">Clear</button>
+                  <input id="geminiKeyInput" type="password" class="craft-input" placeholder="Paste AIza... key (saved in browser)" autocomplete="off" />
+                  <button type="button" id="toggleGeminiKey" class="sq-btn">Show</button>
+                  <button type="button" id="clearGeminiKey" class="sq-btn">Clear</button>
                 </div>
               </div>
 
@@ -1454,15 +1575,15 @@
                 <div class="field">
                   <label for="geminiModel" class="field-label">Gemini Model</label>
                   <select id="geminiModel" class="craft-select">
-                    <option value="gemini-2.5-flash-preview-tts" selected>2.5 Flash TTS (Fast &amp; Free Tier)</option>
-                    <option value="gemini-2.5-pro-preview-tts">2.5 Pro TTS (Studio Acting Depth)</option>
+                    <option value="gemini-2.5-flash-preview-tts" selected>gemini-2.5-flash-preview-tts</option>
+                    <option value="gemini-2.5-pro-preview-tts">gemini-2.5-pro-preview-tts</option>
                   </select>
                 </div>
                 <div class="field">
                   <label for="geminiVoice" class="field-label">Acting Voice</label>
                   <select id="geminiVoice" class="craft-select">
                     <option value="Puck" selected>Puck — Lively Male</option>
-                    <option value="Kore">Kore — Firm &amp; Warm Female</option>
+                    <option value="Kore">Kore — Warm Firm Female</option>
                     <option value="Aoede">Aoede — Breezy Storyteller</option>
                     <option value="Charon">Charon — Deep Narrator</option>
                     <option value="Fenrir">Fenrir — Excitable Dramatic</option>
@@ -1477,23 +1598,23 @@
 
               <div class="field" style="margin-top:8px;">
                 <label for="geminiStyle" class="field-label">Acting Style / Direction</label>
-                <input id="geminiStyle" type="text" class="craft-input" value="Speak naturally in expressive Hindi, performing all bracketed emotions like laughs, whispers, sighs, crying, and pauses authentically." />
+                <input id="geminiStyle" type="text" class="craft-input" value="Speak in natural, expressive Indian Hindi and authentically act out every emotion tag like laughs, whispers, crying, sighs, shush, and pauses." />
               </div>
 
               <div class="compact-note">
-                <strong>Quota Tip:</strong> Batch <strong>1,000–2,000 characters</strong> per generation and leave ~20s between clicks to stretch Google's free daily TTS quota. Downloads lossless 24kHz <code>.wav</code>.
+                <strong>Best for Emotions &amp; SFX:</strong> Performs real laughter, crying, gasps, and whispers in Hindi, downloading 24kHz lossless <code>.wav</code>. Batch ~1,500 chars per click to stretch the free daily quota.
               </div>
             </div>
 
-            <!-- ===== PANEL 3: ElevenLabs Direct ===== -->
+            <!-- ===== ENGINE 3: ELEVENLABS DIRECT ===== -->
             <div id="panel-elevenlabs" class="engine-panel">
               <div class="field">
                 <label for="elKeyInput" class="field-label">
-                  <span>ElevenLabs API Key (Email/Google, No Phone)</span>
+                  <span>ElevenLabs API Key (Email/Google • No Phone)</span>
                   <a href="https://elevenlabs.io/app/settings/api-keys" target="_blank" rel="noopener" class="field-link">Get Free Key</a>
                 </label>
                 <div class="input-action-row">
-                  <input id="elKeyInput" type="password" class="craft-input" placeholder="Paste sk_... key (saved locally)" autocomplete="off" />
+                  <input id="elKeyInput" type="password" class="craft-input" placeholder="Paste sk_... key (saved in browser)" autocomplete="off" />
                   <button type="button" id="toggleElKey" class="sq-btn">Show</button>
                   <button type="button" id="clearElKey" class="sq-btn">Clear</button>
                 </div>
@@ -1525,7 +1646,7 @@
 
               <div class="field" style="margin-top:8px;">
                 <label for="elCustomVoice" class="field-label">Optional Custom Voice ID</label>
-                <input id="elCustomVoice" type="text" class="craft-input" placeholder="Overrides preset dropdown if filled" />
+                <input id="elCustomVoice" type="text" class="craft-input" placeholder="Overrides preset dropdown if entered" />
               </div>
 
               <!-- Strict 3-Step Stability for eleven_v3 -->
@@ -1538,85 +1659,76 @@
                 </div>
               </div>
 
-              <!-- Smooth Sliders for eleven_multilingual_v2 -->
+              <!-- Continuous Sliders for eleven_multilingual_v2 -->
               <div id="elV2Box" class="grid-2" style="margin-top:8px; display:none;">
                 <div class="field">
                   <label for="elStabilityRange" class="field-label">Stability: <span id="elStabilityVal">0.50</span></label>
                   <input id="elStabilityRange" type="range" min="0" max="1" step="0.05" value="0.5" class="craft-range" />
                 </div>
                 <div class="field">
-                  <label for="elStyleRange" class="field-label">Style: <span id="elStyleVal">0.35</span></label>
+                  <label for="elStyleRange" class="field-label">Style Exaggeration: <span id="elStyleVal">0.35</span></label>
                   <input id="elStyleRange" type="range" min="0" max="1" step="0.05" value="0.35" class="craft-range" />
                 </div>
               </div>
 
               <div class="compact-note">
-                <strong>Direct Browser API:</strong> 10,000 free credits/month with Email/Google signup (no phone verification). Downloads crisp <code>.mp3</code>.
+                <strong>Direct API:</strong> 10,000 free monthly credits with Email/Google signup (no phone verification). Outputs crisp <code>.mp3</code>.
               </div>
             </div>
 
-            <!-- ===== PANEL 4: Fish Audio s2.1-pro-free (via Vercel Proxy) ===== -->
-            <div id="panel-fish-proxy" class="engine-panel">
-              <div class="field">
-                <label for="fishProxyUrl" class="field-label">
-                  <span>Vercel Proxy Base URL (Synced with Edge)</span>
-                  <span class="field-link" id="openProxyFromFish">Get Free Proxy Code</span>
-                </label>
-                <input id="fishProxyUrl" type="url" class="craft-input" placeholder="https://your-proxy.vercel.app" autocomplete="off" />
+            <!-- ===== ENGINE 4: FISH AUDIO s2.1-pro-free (PRE-CONNECTED PROXY) ===== -->
+            <div id="panel-fish" class="engine-panel">
+              <div class="status-pill-row">
+                <span class="connected-pill">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"/>
+                  </svg>
+                  Proxy Pre-Connected
+                </span>
+                <span id="fishHostReadout" class="connected-host">vaani-tts-flax.vercel.app</span>
               </div>
 
               <div class="field">
                 <label for="fishKeyInput" class="field-label">
-                  <span>Fish Audio API Key (Optional if set in Vercel Env)</span>
-                  <a href="https://fish.audio/go-api/" target="_blank" rel="noopener" class="field-link">Fish API</a>
+                  <span>Fish Audio API Key</span>
+                  <a href="https://fish.audio/go-api/" target="_blank" rel="noopener" class="field-link">Get Free Fish Key</a>
                 </label>
                 <div class="input-action-row">
-                  <input id="fishKeyInput" type="password" class="craft-input" placeholder="Sent via x-fish-key header to your proxy" autocomplete="off" />
+                  <input id="fishKeyInput" type="password" class="craft-input" placeholder="Paste Fish API key (optional if set on Vercel)" autocomplete="off" />
                   <button type="button" id="toggleFishKey" class="sq-btn">Show</button>
                   <button type="button" id="clearFishKey" class="sq-btn">Clear</button>
                 </div>
               </div>
 
-              <div class="grid-2">
-                <div class="field">
-                  <label for="fishModel" class="field-label">Fish Model</label>
-                  <select id="fishModel" class="craft-select">
-                    <option value="s2.1-pro-free" selected>s2.1-pro-free (83 Langs + SFX)</option>
-                    <option value="s1">s1 (Standard)</option>
-                  </select>
-                </div>
-                <div class="field">
-                  <label for="fishRefId" class="field-label">Optional Reference Voice ID</label>
-                  <input id="fishRefId" type="text" class="craft-input" placeholder="Community / Cloned Voice ID" />
-                </div>
+              <div class="field">
+                <label for="fishRefId" class="field-label">Optional Voice Reference ID</label>
+                <input id="fishRefId" type="text" class="craft-input" placeholder="Leave blank for default s2.1-pro-free voice" />
               </div>
 
               <div class="compact-note">
-                <strong>Inline SFX Ready:</strong> Keeps tags like <code>[excited]</code>, <code>[laughs]</code>, and <code>[whispers]</code> intact and routes through <code>POST /api/fish-tts</code> to bypass browser CORS.
+                <strong>Inline SFX Ready:</strong> Automatically routes <code>s2.1-pro-free</code> through your pre-connected proxy (<code>/api/fish-tts</code>) keeping tags like <code>[excited]</code>, <code>[laughs]</code>, and <code>[whispers]</code> intact.
               </div>
             </div>
 
-            <!-- ===== PANEL 5: Piper Offline AI (WASM) ===== -->
-            <div id="panel-piper-wasm" class="engine-panel">
+            <!-- ===== ENGINE 5: PIPER OFFLINE AI (WASM) ===== -->
+            <div id="panel-piper" class="engine-panel">
               <div class="field">
-                <label for="piperVoiceSelect" class="field-label">
-                  <span>Piper ONNX Voice Catalog (OPFS Cached)</span>
-                  <button type="button" id="loadPiperVoicesBtn" class="sm-btn" style="min-height:24px; padding:2px 7px; font-size:0.7rem;">Load Available Voices</button>
-                </label>
+                <label for="piperVoiceSelect" class="field-label">Piper Hindi ONNX Model (Browser WASM)</label>
                 <select id="piperVoiceSelect" class="craft-select">
-                  <option value="en_US-hfc_female-medium">en_US-hfc_female-medium (Clean Female — Ready)</option>
-                  <option value="en_US-lessac-medium">en_US-lessac-medium (Clear Narrator — Ready)</option>
+                  <option value="hi_IN-rohan-medium" selected>hi_IN-rohan-medium — Rohan (Hindi Male)</option>
+                  <option value="hi_IN-pratham-medium">hi_IN-pratham-medium — Pratham (Hindi Male)</option>
+                  <option value="hi_IN-priyamvada-medium">hi_IN-priyamvada-medium — Priyamvada (Hindi Female)</option>
                 </select>
               </div>
 
-              <div class="btn-row-sm" style="margin-top:8px; justify-content:space-between; flex-wrap:wrap;">
-                <span id="piperCacheStatus" style="font-size:0.75rem; color:var(--ink-muted);">100% browser WASM • Zero API key</span>
+              <div class="btn-row-sm" style="margin-top:8px; justify-content:space-between;">
+                <span id="piperStatusText" style="font-size:0.75rem; color:var(--ink-muted);">100% browser WASM • Cached offline in OPFS</span>
                 <button type="button" id="flushPiperBtn" class="sm-btn">Clear Model Cache</button>
               </div>
 
               <div id="piperProgressBox" class="progress-box">
                 <div class="progress-meta">
-                  <span id="piperProgressLabel">Downloading ONNX Voice Model...</span>
+                  <span id="piperProgressLabel">Downloading ~60MB ONNX Voice Model...</span>
                   <span id="piperProgressPct">0%</span>
                 </div>
                 <div class="progress-track">
@@ -1624,16 +1736,16 @@
                 </div>
               </div>
 
-              <div id="piperCatalogNote" class="compact-note">
-                <strong>Serverless WASM:</strong> First run downloads a ~60MB ONNX model into your browser's offline cache (OPFS), then generates unlimited <code>.wav</code> files offline on GitHub Pages. Bracket tags are stripped automatically.
+              <div class="compact-note">
+                <strong>Zero-Server Unlimited:</strong> First generation downloads the ~60MB Hindi model once into your browser cache, then creates offline <code>.wav</code> files forever. Emotion tags are automatically stripped.
               </div>
             </div>
 
-            <!-- ===== PANEL 6: Browser Native Hindi ===== -->
+            <!-- ===== ENGINE 6: BROWSER NATIVE HINDI ===== -->
             <div id="panel-native" class="engine-panel">
               <div class="field">
                 <label for="nativeVoiceSelect" class="field-label">
-                  <span>Installed Device Voice (hi-IN / en-IN First)</span>
+                  <span>Device Voice (hi-IN / en-IN First)</span>
                   <button type="button" id="refreshNativeVoicesBtn" class="sm-btn" style="min-height:24px; padding:2px 7px; font-size:0.7rem;">Refresh</button>
                 </label>
                 <select id="nativeVoiceSelect" class="craft-select">
@@ -1653,17 +1765,17 @@
               </div>
 
               <div class="compact-note">
-                <strong>Smart Emotion Parser:</strong> Splits script on <code>[excited]</code>, <code>[whispers]</code>, <code>[sad]</code>, <code>[crying]</code>, <code>[laughs]</code>, <code>[shush]</code>, and <code>[pause]</code> to vary rate, pitch, volume, and silences without speaking tags aloud. Open in <strong>Microsoft Edge</strong> for free unlimited Swara &amp; Madhur!
+                <strong>Smart Acting Parser:</strong> Dynamically modulates speed, pitch, volume, and silences for <code>[excited]</code>, <code>[whispers]</code>, <code>[sad]</code>, <code>[crying]</code>, <code>[laughs]</code>, <code>[shush]</code>, and <code>[pause]</code> without speaking bracket tags aloud.
               </div>
             </div>
 
-            <!-- Clean Inline Status / Actionable Error Banner -->
+            <!-- Clean Inline Status / Error Banner -->
             <div id="statusBanner" class="status-banner" role="status" aria-live="polite">
               <div id="statusBannerMsg"></div>
               <div id="statusBannerActions" class="banner-actions"></div>
             </div>
 
-            <!-- Primary Generate CTA -->
+            <!-- Primary Terracotta Ink-Stamped Generate Button -->
             <button id="generateBtn" type="button" class="generate-btn">
               <span class="spinner" aria-hidden="true"></span>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -1678,10 +1790,10 @@
       </div>
     </main>
 
-    <!-- ===== Fixed Bottom Audio Player Bar ===== -->
+    <!-- ===== Bottom Audio Player Dock (Always Visible, Safe-Area Padded) ===== -->
     <footer class="player-dock">
       <button id="playPauseBtn" class="play-btn" type="button" disabled aria-label="Play or Pause">
-        <svg id="playPauseSvg" width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
+        <svg id="playPauseSvg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
           <polygon points="6 4 20 12 6 20 6 4"/>
         </svg>
       </button>
@@ -1690,11 +1802,11 @@
         <div class="player-top-row">
           <div class="player-track-wrap">
             <span id="playerBadge" class="player-badge">Engine</span>
-            <span id="playerTrack" class="player-track">Ready to craft Hindi expressive voice...</span>
+            <span id="playerTrack" class="player-track">Ready — Edge Neural Hindi is pre-connected</span>
           </div>
           <span id="playerTime" class="player-time">0:00 / 0:00</span>
         </div>
-        <!-- 48-Bar Clickable & Draggable Ink Waveform Scrubber -->
+        <!-- Interactive Draggable 48-Bar Handmade Ink Waveform Scrubber -->
         <div id="waveScrubber" class="wave-scrubber" title="Click or drag to seek"></div>
       </div>
 
@@ -1711,25 +1823,38 @@
     </footer>
   </div>
 
-  <!-- ===== Built-In Handmade Proxy Setup Modal ===== -->
+  <!-- ===== Proxy Setup Reference Modal ===== -->
   <div id="proxyModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="proxyModalTitle">
     <div class="modal-card">
       <div class="modal-head">
         <div class="card-head-left">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--terracotta)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76Z"/>
+            <line x1="4" y1="21" x2="4" y2="14"/>
+            <line x1="4" y1="10" x2="4" y2="3"/>
+            <line x1="12" y1="21" x2="12" y2="12"/>
+            <line x1="12" y1="8" x2="12" y2="3"/>
+            <line x1="20" y1="21" x2="20" y2="16"/>
+            <line x1="20" y1="12" x2="20" y2="3"/>
+            <line x1="1" y1="14" x2="7" y2="14"/>
+            <line x1="9" y1="8" x2="15" y2="8"/>
+            <line x1="17" y1="16" x2="23" y2="16"/>
           </svg>
-          <h3 id="proxyModalTitle" class="card-title">Free Vercel Proxy Setup <span class="accent">• Edge &amp; Fish TTS</span></h3>
+          <h3 id="proxyModalTitle" class="card-title">Vercel Proxy Reference <span class="accent">• Edge &amp; Fish TTS</span></h3>
         </div>
         <button type="button" id="closeProxyModalBtn" class="sm-btn">Close</button>
       </div>
 
       <div class="modal-body">
+        <div class="modal-default-badge">
+          <span><strong>Already Connected by Default:</strong> <code>https://vaani-tts-flax.vercel.app</code> is built-in and active right now.</span>
+          <span class="connected-pill" style="box-shadow:none;">Active Default</span>
+        </div>
+
         <ol class="steps-ol">
-          <li>Create a new GitHub repo (e.g., <code>vaani-tts-proxy</code>) with the 3 files below: <code>package.json</code>, <code>api/edge-tts.js</code>, and <code>api/fish-tts.js</code>.</li>
-          <li>Sign in to <strong>vercel.com</strong> with GitHub (Free Hobby plan — <strong>no phone number, no credit card</strong>).</li>
-          <li>Click <strong>Add New → Project</strong>, import <code>vaani-tts-proxy</code>, and hit <strong>Deploy</strong> (optional: set <code>FISH_API_KEY</code> in Environment Variables).</li>
-          <li>Copy your live URL (e.g., <code>https://vaani-tts-proxy.vercel.app</code>) and paste it into the <strong>Vercel Proxy Base URL</strong> box in Vaani!</li>
+          <li>Only needed if you want to deploy a separate custom proxy on Vercel (Free Hobby plan, no phone/card).</li>
+          <li>Keep these 3 files in your repo: <code>package.json</code>, <code>api/edge-tts.js</code>, and <code>api/fish-tts.js</code>.</li>
+          <li>Import into Vercel and deploy; optionally add <code>FISH_API_KEY</code> under Project Environment Variables.</li>
+          <li>Paste your custom domain inside <strong>Proxy Server Settings</strong> in the Edge Neural panel (or click <strong>Reset Default</strong> anytime).</li>
         </ol>
 
         <div class="tab-bar">
@@ -1738,7 +1863,7 @@
             <button type="button" class="tab-btn" data-tab="edge">api/edge-tts.js</button>
             <button type="button" class="tab-btn" data-tab="fish">api/fish-tts.js</button>
           </div>
-          <button type="button" id="copyProxyCodeBtn" class="sm-btn" style="background-color:var(--terracotta); color:#FAF5EC;">
+          <button type="button" id="copyProxyCodeBtn" class="sm-btn terracotta">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
               <rect width="14" height="14" x="8" y="8" rx="2"/>
               <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
@@ -1752,11 +1877,16 @@
     </div>
   </div>
 
-  <!-- Non-Intrusive Toast -->
+  <!-- Non-Intrusive Ink Toast -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script>
     (() => {
+      /* =========================================================
+         CRITICAL PRE-CONFIGURED DEFAULT PROXY URL
+         ========================================================= */
+      const DEFAULT_PROXY_URL = "https://vaani-tts-flax.vercel.app";
+
       /* =========================================================
          DOM REFERENCES
          ========================================================= */
@@ -1778,15 +1908,18 @@
 
       const engineSelect = document.getElementById("engineSelect");
 
-      // Engine 1: Edge Proxy
-      const edgeProxyUrl = document.getElementById("edgeProxyUrl");
-      const testProxyBtn = document.getElementById("testProxyBtn");
+      // Engine 1: Edge Neural
+      const edgeHostReadout = document.getElementById("edgeHostReadout");
       const edgeVoiceSelect = document.getElementById("edgeVoiceSelect");
       const edgeRate = document.getElementById("edgeRate");
       const edgeRateVal = document.getElementById("edgeRateVal");
       const edgePitch = document.getElementById("edgePitch");
       const edgePitchVal = document.getElementById("edgePitchVal");
-      const edgeStripTags = document.getElementById("edgeStripTags");
+      const edgeAutoClean = document.getElementById("edgeAutoClean");
+      const proxyUrlInput = document.getElementById("proxyUrlInput");
+      const testProxyBtn = document.getElementById("testProxyBtn");
+      const resetProxyBtn = document.getElementById("resetProxyBtn");
+      const openProxyFromDetails = document.getElementById("openProxyFromDetails");
 
       // Engine 2: Gemini
       const geminiKeyInput = document.getElementById("geminiKeyInput");
@@ -1812,24 +1945,21 @@
       const elStyleRange = document.getElementById("elStyleRange");
       const elStyleVal = document.getElementById("elStyleVal");
 
-      // Engine 4: Fish Proxy
-      const fishProxyUrl = document.getElementById("fishProxyUrl");
+      // Engine 4: Fish Audio
+      const fishHostReadout = document.getElementById("fishHostReadout");
       const fishKeyInput = document.getElementById("fishKeyInput");
       const toggleFishKey = document.getElementById("toggleFishKey");
       const clearFishKey = document.getElementById("clearFishKey");
-      const fishModel = document.getElementById("fishModel");
       const fishRefId = document.getElementById("fishRefId");
 
       // Engine 5: Piper WASM
       const piperVoiceSelect = document.getElementById("piperVoiceSelect");
-      const loadPiperVoicesBtn = document.getElementById("loadPiperVoicesBtn");
       const flushPiperBtn = document.getElementById("flushPiperBtn");
-      const piperCacheStatus = document.getElementById("piperCacheStatus");
+      const piperStatusText = document.getElementById("piperStatusText");
       const piperProgressBox = document.getElementById("piperProgressBox");
       const piperProgressLabel = document.getElementById("piperProgressLabel");
       const piperProgressPct = document.getElementById("piperProgressPct");
       const piperProgressFill = document.getElementById("piperProgressFill");
-      const piperCatalogNote = document.getElementById("piperCatalogNote");
 
       // Engine 6: Browser Native
       const nativeVoiceSelect = document.getElementById("nativeVoiceSelect");
@@ -1839,7 +1969,7 @@
       const nativePitch = document.getElementById("nativePitch");
       const nativePitchVal = document.getElementById("nativePitchVal");
 
-      // Status, Generate, Player & Modal
+      // Action, Status, Player & Modal
       const statusBanner = document.getElementById("statusBanner");
       const statusBannerMsg = document.getElementById("statusBannerMsg");
       const statusBannerActions = document.getElementById("statusBannerActions");
@@ -1857,8 +1987,6 @@
 
       const proxyModal = document.getElementById("proxyModal");
       const openProxyModalBtn = document.getElementById("openProxyModalBtn");
-      const openProxyFromEdge = document.getElementById("openProxyFromEdge");
-      const openProxyFromFish = document.getElementById("openProxyFromFish");
       const closeProxyModalBtn = document.getElementById("closeProxyModalBtn");
       const proxyTabs = document.getElementById("proxyTabs");
       const proxyCodeBlock = document.getElementById("proxyCodeBlock");
@@ -1866,13 +1994,13 @@
       const toastEl = document.getElementById("toast");
 
       /* =========================================================
-         PRESETS, PROXY FILES & STATE
+         HINDI PRESETS, PROXY REFERENCE FILES & APP STATE
          ========================================================= */
       const PRESETS = {
-        magic: "[excited] वाह! ये तो सच में कमाल हो गया! [pause] [whispers] अरे धीरे बोलो, वरना सब सुन लेंगे... [laughs] हाहा, मज़ाक कर रहा हूँ यार!",
-        secret: "[shush] शश्श... बिल्कुल चुप रहो! [pause] [whispers] उस पुरानी हवेली के दरवाज़े के पीछे कोई खड़ा है... [gasps] अरे, ये कदमों की आहट कैसी थी?",
-        comedy: "[laughs] सुनो भाई, आज सुबह चाय की जगह मैंने नमक वाला पानी पी लिया! [pause] पूरा दिन मुँह अजीब सा बना रहा, [sighs] अब किसी को क्या ही बताऊँ!",
-        emotional: "[sighs] कभी-कभी पुराने दिन बहुत याद आते हैं... [pause] [sad] वो शाम की बारिश, गीली मिट्टी की खुशबू, [crying] और सबका साथ बैठकर हँसना।"
+        wah: "[excited] वाह! ये तो सच में कमाल हो गया! [pause] [whispers] अरे धीरे बोलो, वरना सब सुन लेंगे... [laughs] हाहा, मज़ाक कर रहा हूँ यार!",
+        shush: "[shush] शश्श... बिल्कुल चुप रहो! [pause] [whispers] उस पुरानी हवेली के दरवाज़े के पीछे कोई खड़ा है... [gasps] अरे, ये कदमों की आहट कैसी थी?",
+        laugh: "[laughs] सुनो भाई, आज सुबह चाय की जगह मैंने नमक वाला पानी पी लिया! [pause] पूरा दिन मुँह अजीब सा बना रहा, [sighs] अब किसी को क्या ही बताऊँ!",
+        story: "[sighs] कभी-कभी पुराने दिन बहुत याद आते हैं... [pause] [sad] वो शाम की बारिश, गीली मिट्टी की खुशबू, [crying] और सबका साथ बैठकर हँसना।"
       };
 
       const PROXY_FILES = {
@@ -1949,12 +2077,12 @@ export default async function handler(req, res) {
   }
 
   try {
-    const apiKey = req.headers["x-fish-key"] || process.env.FISH_API_KEY;
+    const body = typeof req.body === "string" ? JSON.parse(req.body) : (req.body || {});
+    const apiKey = req.headers["x-fish-key"] || body.apiKey || process.env.FISH_API_KEY;
     if (!apiKey) {
-      return res.status(401).json({ error: "Missing Fish API key (x-fish-key or FISH_API_KEY env)" });
+      return res.status(401).json({ error: "Missing Fish API key (apiKey, x-fish-key, or FISH_API_KEY env)" });
     }
 
-    const body = typeof req.body === "string" ? JSON.parse(req.body) : (req.body || {});
     const text = String(body.text || "").trim();
     const model = String(body.model || "s2.1-pro-free");
     const reference_id = body.reference_id ? String(body.reference_id).trim() : undefined;
@@ -1989,8 +2117,8 @@ export default async function handler(req, res) {
 }`
       };
 
-      const SPEEDS = [1, 1.25, 1.5, 0.75];
-      let speedIdx = 0;
+      const SPEEDS = [0.75, 1, 1.25, 1.5, 2];
+      let speedIdx = 1; // Default 1x
       let elV3Stability = 0.5;
       let activeProxyTab = "pkg";
 
@@ -1999,11 +2127,10 @@ export default async function handler(req, res) {
       let currentAudio = null;
       let toastTimer = null;
 
-      // Piper WASM cached module & state
-      let piperModule = null;
-      let piperVoicesLoaded = false;
+      // Piper WASM lazy module reference
+      let vitsModule = null;
 
-      // Browser Native playback state
+      // Native speech & waveform animation state
       let nativeSpeaking = false;
       let nativeRunId = 0;
       let nativePauseTimer = null;
@@ -2012,14 +2139,50 @@ export default async function handler(req, res) {
       let isDraggingWave = false;
 
       /* =========================================================
-         48-BAR INTERACTIVE INK WAVEFORM SCRUBBER
+         PROXY URL RESOLUTION & SANITIZATION
+         ========================================================= */
+      function sanitizeProxyUrl(raw) {
+        const trimmed = String(raw || "").trim().replace(/\/+$/, "");
+        return trimmed || DEFAULT_PROXY_URL;
+      }
+
+      function getActiveProxyUrl() {
+        const fromInput = String(proxyUrlInput.value || "").trim().replace(/\/+$/, "");
+        if (fromInput) return fromInput;
+        const fromStorage = readLocal("vaani_proxy_url").trim().replace(/\/+$/, "");
+        return fromStorage || DEFAULT_PROXY_URL;
+      }
+
+      function extractHostname(urlStr) {
+        try {
+          return new URL(urlStr).host;
+        } catch (e) {
+          return urlStr.replace(/^https?:\/\//i, "");
+        }
+      }
+
+      function syncProxyUI(rawUrl, persist = true) {
+        const clean = sanitizeProxyUrl(rawUrl);
+        proxyUrlInput.value = clean;
+        const host = extractHostname(clean);
+        edgeHostReadout.textContent = host;
+        fishHostReadout.textContent = host;
+        if (persist) {
+          if (clean === DEFAULT_PROXY_URL) saveLocal("vaani_proxy_url", "");
+          else saveLocal("vaani_proxy_url", clean);
+        }
+        return clean;
+      }
+
+      /* =========================================================
+         48-BAR INTERACTIVE HANDMADE INK WAVEFORM SCRUBBER
          ========================================================= */
       const BAR_COUNT = 48;
       const baseHeights = [];
       const barEls = [];
 
       for (let i = 0; i < BAR_COUNT; i++) {
-        const raw = 26 + Math.abs(Math.sin(i * 0.55) * 44 + Math.cos(i * 1.25) * 24);
+        const raw = 25 + Math.abs(Math.sin(i * 0.56) * 44 + Math.cos(i * 1.28) * 24);
         const clamped = Math.round(Math.min(96, Math.max(20, raw)));
         baseHeights.push(clamped);
         const bar = document.createElement("div");
@@ -2035,9 +2198,8 @@ export default async function handler(req, res) {
         for (let i = 0; i < BAR_COUNT; i++) {
           barEls[i].classList.toggle("played", i < activeCount);
           if (animateActive && i < activeCount) {
-            const pulse = Math.round(Math.sin(waveAnimTick * 0.45 + i * 0.6) * 14);
-            const h = Math.max(20, Math.min(96, baseHeights[i] + pulse));
-            barEls[i].style.height = `${h}%`;
+            const pulse = Math.round(Math.sin(waveAnimTick * 0.45 + i * 0.6) * 13);
+            barEls[i].style.height = `${Math.max(20, Math.min(96, baseHeights[i] + pulse))}%`;
           } else {
             barEls[i].style.height = `${baseHeights[i]}%`;
           }
@@ -2087,16 +2249,27 @@ export default async function handler(req, res) {
         if (!isDraggingWave) return;
         seekFromClientX(e.clientX);
       });
-      waveScrubber.addEventListener("pointerup", () => {
-        isDraggingWave = false;
-      });
-      waveScrubber.addEventListener("pointercancel", () => {
-        isDraggingWave = false;
-      });
+      waveScrubber.addEventListener("pointerup", () => { isDraggingWave = false; });
+      waveScrubber.addEventListener("pointercancel", () => { isDraggingWave = false; });
 
       /* =========================================================
-         HELPERS: TOAST, CLIPBOARD, STATUS BANNER, STORAGE
+         HELPERS: STORAGE, TOAST, CLIPBOARD, ERROR PARSER
          ========================================================= */
+      function saveLocal(key, val) {
+        try {
+          if (val) localStorage.setItem(key, val);
+          else localStorage.removeItem(key);
+        } catch (e) {}
+      }
+
+      function readLocal(key) {
+        try {
+          return localStorage.getItem(key) || "";
+        } catch (e) {
+          return "";
+        }
+      }
+
       function showToast(msg) {
         toastEl.textContent = msg;
         toastEl.classList.add("show");
@@ -2143,27 +2316,32 @@ export default async function handler(req, res) {
         });
       }
 
-      function saveLocal(key, val) {
-        try {
-          if (val) localStorage.setItem(key, val);
-          else localStorage.removeItem(key);
-        } catch (e) {}
-      }
-
-      function readLocal(key) {
-        try {
-          return localStorage.getItem(key) || "";
-        } catch (e) {
-          return "";
+      async function parseHttpError(res, fallbackPrefix) {
+        const raw = await res.text().catch(() => "");
+        if (raw) {
+          try {
+            const parsed = JSON.parse(raw);
+            const msg = parsed?.error?.message || parsed?.error || parsed?.detail?.message || parsed?.detail || parsed?.message;
+            if (typeof msg === "string" && msg.trim()) return msg.trim();
+            if (msg) return JSON.stringify(msg);
+          } catch (e) {
+            const clean = raw.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+            if (clean) return clean.slice(0, 220);
+          }
         }
+        return `${fallbackPrefix} (HTTP ${res.status})`;
       }
 
-      function stripTags(str) {
+      function stripAllTags(str) {
         return str.replace(/\[[^\]]+\]/g, " ").replace(/\s+/g, " ").trim();
       }
 
-      function cleanBaseUrl(url) {
-        return (url || "").trim().replace(/\/+$/, "");
+      function cleanTagsForEdge(str) {
+        return str
+          .replace(/\[pause\]/gi, " ... ")
+          .replace(/\[[^\]]+\]/g, " ")
+          .replace(/\s+/g, " ")
+          .trim();
       }
 
       function formatTime(sec) {
@@ -2174,7 +2352,7 @@ export default async function handler(req, res) {
       }
 
       /* =========================================================
-         THEME TOGGLE (KHADI PAPER / RAATRI INK)
+         THEME TOGGLE (KHADI PARCHMENT / RAATRI AMOLED)
          ========================================================= */
       function applyTheme(theme) {
         if (theme === "dark") {
@@ -2212,7 +2390,7 @@ export default async function handler(req, res) {
         btn.classList.add("active");
         scriptInput.value = PRESETS[key];
         updateCharCounter();
-        showToast("Acting preset loaded");
+        showToast("Preset loaded");
       });
 
       stampGrid.addEventListener("click", (e) => {
@@ -2235,7 +2413,7 @@ export default async function handler(req, res) {
 
       copyScriptBtn.addEventListener("click", () => {
         if (copyTextReliable(scriptInput.value)) showToast("Script copied");
-        else showToast("Select and copy manually");
+        else showToast("Select text and press Ctrl+C");
       });
 
       clearScriptBtn.addEventListener("click", () => {
@@ -2245,7 +2423,7 @@ export default async function handler(req, res) {
       });
 
       /* =========================================================
-         PROXY SETUP MODAL
+         PROXY REFERENCE MODAL
          ========================================================= */
       function renderProxyTab(tabKey) {
         activeProxyTab = tabKey;
@@ -2265,8 +2443,7 @@ export default async function handler(req, res) {
       }
 
       openProxyModalBtn.addEventListener("click", openProxyModal);
-      openProxyFromEdge.addEventListener("click", openProxyModal);
-      openProxyFromFish.addEventListener("click", openProxyModal);
+      openProxyFromDetails.addEventListener("click", openProxyModal);
       closeProxyModalBtn.addEventListener("click", closeProxyModal);
       proxyModal.addEventListener("click", (e) => {
         if (e.target === proxyModal) closeProxyModal();
@@ -2281,74 +2458,71 @@ export default async function handler(req, res) {
       });
 
       copyProxyCodeBtn.addEventListener("click", () => {
-        const code = PROXY_FILES[activeProxyTab] || "";
-        if (copyTextReliable(code)) showToast("Proxy file code copied");
-        else showToast("Could not copy automatically");
+        if (copyTextReliable(PROXY_FILES[activeProxyTab] || "")) showToast("Proxy file code copied");
+        else showToast("Copy failed — select manually");
       });
 
       /* =========================================================
-         ENGINE SWITCHING & SETTINGS PERSISTENCE
+         ENGINE SWITCHING & PANEL CONTROLS
          ========================================================= */
       function switchEngine(engineKey) {
         engineSelect.value = engineKey;
         document.querySelectorAll(".engine-panel").forEach((p) => p.classList.remove("active"));
-        const panel = document.getElementById(`panel-${engineKey}`);
-        if (panel) panel.classList.add("active");
+        const target = document.getElementById(`panel-${engineKey}`);
+        if (target) target.classList.add("active");
         hideBanner();
-
-        if (engineKey === "piper-wasm" && !piperVoicesLoaded) {
-          loadPiperVoices();
-        }
-        if (engineKey === "native") {
-          populateNativeVoices();
-        }
+        if (engineKey === "native") populateNativeVoices();
       }
 
       engineSelect.addEventListener("change", () => switchEngine(engineSelect.value));
 
-      // Sync Edge & Fish Proxy URL
-      function syncProxyUrl(val) {
-        const cleaned = cleanBaseUrl(val);
-        edgeProxyUrl.value = cleaned;
-        fishProxyUrl.value = cleaned;
-        saveLocal("vaani_proxy_url", cleaned);
-      }
-
-      edgeProxyUrl.addEventListener("change", () => syncProxyUrl(edgeProxyUrl.value));
-      fishProxyUrl.addEventListener("change", () => syncProxyUrl(fishProxyUrl.value));
-
+      // Edge sliders & Proxy controls
       edgeRate.addEventListener("input", () => {
-        const v = parseInt(edgeRate.value, 10);
+        const v = parseInt(edgeRate.value, 10) || 0;
         edgeRateVal.textContent = `${v >= 0 ? "+" : ""}${v}%`;
       });
+
       edgePitch.addEventListener("input", () => {
-        const v = parseInt(edgePitch.value, 10);
+        const v = parseInt(edgePitch.value, 10) || 0;
         edgePitchVal.textContent = `${v >= 0 ? "+" : ""}${v}Hz`;
       });
 
-      // Test Proxy Ping
+      proxyUrlInput.addEventListener("change", () => {
+        const clean = syncProxyUI(proxyUrlInput.value, true);
+        showToast(`Proxy set to ${extractHostname(clean)}`);
+      });
+
+      resetProxyBtn.addEventListener("click", () => {
+        syncProxyUI(DEFAULT_PROXY_URL, true);
+        hideBanner();
+        showToast("Reset to vaani-tts-flax.vercel.app");
+      });
+
       testProxyBtn.addEventListener("click", async () => {
-        const base = cleanBaseUrl(edgeProxyUrl.value);
-        if (!base) {
-          showBanner("error", "Enter your Vercel Proxy URL first (or copy our ready-to-deploy code).", [
-            { label: "Open Proxy Setup", variant: "indigo", onClick: openProxyModal }
-          ]);
-          return;
-        }
-        syncProxyUrl(base);
+        const base = syncProxyUI(proxyUrlInput.value, true);
         testProxyBtn.disabled = true;
         testProxyBtn.textContent = "Testing...";
         try {
           const res = await fetch(`${base}/api/edge-tts`, { method: "GET" });
-          const data = await res.json().catch(() => ({}));
-          if (res.ok && data.ok) {
-            showBanner("success", `Proxy connected cleanly (${base}/api/edge-tts is live!).`);
+          const text = await res.text().catch(() => "");
+          let okJson = false;
+          try { okJson = Boolean(JSON.parse(text)?.ok); } catch (e) {}
+          if (res.ok && okJson) {
+            showBanner("success", `Proxy live and ready at ${base}/api/edge-tts.`);
+          } else if (res.status === 401) {
+            showBanner("error", "Proxy returned 401 (Vercel Deployment Protection is ON). Turn off Vercel Authentication in Project Settings.");
           } else {
-            showBanner("error", `Proxy responded with status ${res.status}. Verify api/edge-tts.js is deployed.`);
+            showBanner("error", `Proxy responded with HTTP ${res.status}. Verify api/edge-tts.js is deployed on ${base}.`);
           }
         } catch (err) {
-          showBanner("error", `Could not reach ${base}/api/edge-tts (${err.message}). Check URL or CORS headers.`, [
-            { label: "Open Proxy Setup", variant: "indigo", onClick: openProxyModal }
+          showBanner("error", `Could not reach ${base}/api/edge-tts (${err.message}).`, [
+            {
+              label: "Switch to Instant Offline Hindi",
+              onClick: () => {
+                switchEngine("native");
+                speakBrowserNative(scriptInput.value.trim());
+              }
+            }
           ]);
         } finally {
           testProxyBtn.disabled = false;
@@ -2356,7 +2530,7 @@ export default async function handler(req, res) {
         }
       });
 
-      // Gemini key events
+      // Gemini controls
       geminiKeyInput.addEventListener("change", () => {
         saveLocal("vaani_gemini_key", geminiKeyInput.value.trim());
         if (geminiKeyInput.value.trim()) showToast("Gemini key saved locally");
@@ -2372,7 +2546,7 @@ export default async function handler(req, res) {
         showToast("Gemini key cleared");
       });
 
-      // ElevenLabs key & UI events
+      // ElevenLabs controls
       elKeyInput.addEventListener("change", () => {
         saveLocal("vaani_eleven_key", elKeyInput.value.trim());
         if (elKeyInput.value.trim()) showToast("ElevenLabs key saved locally");
@@ -2425,10 +2599,10 @@ export default async function handler(req, res) {
           const res = await fetch("https://api.elevenlabs.io/v1/voices", {
             headers: { "xi-api-key": key }
           });
-          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          if (!res.ok) throw new Error(await parseHttpError(res, "Voice load failed"));
           const data = await res.json();
           const voices = Array.isArray(data.voices) ? data.voices : [];
-          if (!voices.length) throw new Error("No voices found");
+          if (!voices.length) throw new Error("No voices found on account");
           elVoiceSelect.innerHTML = "";
           voices.forEach((v) => {
             const opt = document.createElement("option");
@@ -2438,17 +2612,17 @@ export default async function handler(req, res) {
           });
           showToast(`Loaded ${voices.length} ElevenLabs voices`);
         } catch (err) {
-          showToast(`Failed to load voices: ${err.message}`);
+          showToast(err.message || "Could not load ElevenLabs voices");
         } finally {
           loadElVoicesBtn.disabled = false;
           loadElVoicesBtn.textContent = "Load My Voices";
         }
       });
 
-      // Fish Audio key events
+      // Fish Audio controls
       fishKeyInput.addEventListener("change", () => {
         saveLocal("vaani_fish_key", fishKeyInput.value.trim());
-        if (fishKeyInput.value.trim()) showToast("Fish Audio key saved locally");
+        if (fishKeyInput.value.trim()) showToast("Fish key saved locally");
       });
       toggleFishKey.addEventListener("click", () => {
         const hidden = fishKeyInput.type === "password";
@@ -2462,99 +2636,28 @@ export default async function handler(req, res) {
       });
 
       /* =========================================================
-         ENGINE 5: PIPER WASM CATALOG & CACHE MANAGEMENT
+         ENGINE 5: PIPER OFFLINE AI (WASM via @diffusionstudio/vits-web)
          ========================================================= */
-      async function getPiperModule() {
-        if (!piperModule) {
-          piperModule = await import("https://esm.sh/@mintplex-labs/piper-tts-web@1.0.5");
+      async function getVitsModule() {
+        if (!vitsModule) {
+          vitsModule = await import("https://cdn.jsdelivr.net/npm/@diffusionstudio/vits-web@1.0.4/+esm");
         }
-        return piperModule;
+        return vitsModule;
       }
-
-      async function loadPiperVoices() {
-        loadPiperVoicesBtn.disabled = true;
-        loadPiperVoicesBtn.textContent = "Loading...";
-        try {
-          const tts = await getPiperModule();
-          const rawVoices = await tts.voices();
-          const storedKeys = (await tts.stored?.().catch(() => [])) || [];
-
-          let list = [];
-          if (Array.isArray(rawVoices)) {
-            list = rawVoices.map((v) => {
-              if (typeof v === "string") return { key: v, label: v };
-              const k = v.key || v.id || v.voiceId || "";
-              const langCode = v.language?.code || "";
-              const name = v.name || k;
-              const qual = v.quality ? ` • ${v.quality}` : "";
-              return { key: k, label: `${k}${langCode ? ` (${name}${qual})` : ""}` };
-            }).filter((v) => v.key);
-          } else if (rawVoices && typeof rawVoices === "object") {
-            list = Object.keys(rawVoices).map((k) => ({ key: k, label: k }));
-          }
-
-          if (!list.length) throw new Error("Empty voice catalog returned");
-
-          const priorityScore = (key) => {
-            const k = key.toLowerCase();
-            if (k.startsWith("hi_in")) return 0;
-            if (k.startsWith("en_in")) return 1;
-            if (k === "en_us-hfc_female-medium") return 2;
-            if (k === "en_us-lessac-medium") return 3;
-            if (k.startsWith("en_")) return 4;
-            return 5;
-          };
-
-          list.sort((a, b) => priorityScore(a.key) - priorityScore(b.key) || a.key.localeCompare(b.key));
-          const hasHindi = list.some((v) => v.key.toLowerCase().startsWith("hi_in"));
-          const curated = list.slice(0, 60);
-
-          const prev = piperVoiceSelect.value;
-          piperVoiceSelect.innerHTML = "";
-          curated.forEach((v) => {
-            const opt = document.createElement("option");
-            opt.value = v.key;
-            const cachedMark = storedKeys.includes(v.key) ? " [Cached]" : "";
-            opt.textContent = `${v.label}${cachedMark}`;
-            piperVoiceSelect.appendChild(opt);
-          });
-
-          if (curated.some((v) => v.key === prev)) piperVoiceSelect.value = prev;
-          piperVoicesLoaded = true;
-          piperCacheStatus.textContent = `${curated.length} voices ready • ${storedKeys.length} cached offline`;
-
-          if (hasHindi) {
-            piperCatalogNote.innerHTML =
-              "<strong>Hindi WASM Voice Detected:</strong> Select a <code>hi_IN</code> model above for 100% serverless offline Hindi <code>.wav</code> generation on GitHub Pages.";
-          } else {
-            piperCatalogNote.innerHTML =
-              `<strong>Honest Note:</strong> No <code>hi_IN</code> model is currently listed in this WASM build's catalog (${curated.length} verified voices such as <code>${curated[0]?.key}</code> are loaded). Devanagari Hindi sounds best on <strong>Edge Neural Proxy</strong>, <strong>Gemini 2.5 TTS</strong>, or <strong>Browser Native Hindi</strong>; Piper WASM works great offline for English &amp; Romanized prompts.`;
-          }
-        } catch (err) {
-          piperCacheStatus.textContent = "Catalog fetch failed — default English voices kept";
-          showToast(`Piper catalog error: ${err.message}`);
-        } finally {
-          loadPiperVoicesBtn.disabled = false;
-          loadPiperVoicesBtn.textContent = "Load Available Voices";
-        }
-      }
-
-      loadPiperVoicesBtn.addEventListener("click", loadPiperVoices);
 
       flushPiperBtn.addEventListener("click", async () => {
         try {
-          const tts = await getPiperModule();
-          if (typeof tts.flush === "function") await tts.flush();
-          piperCacheStatus.textContent = "OPFS model cache cleared";
+          const vits = await getVitsModule();
+          if (typeof vits.flush === "function") await vits.flush();
+          piperStatusText.textContent = "OPFS model cache cleared";
           showToast("Piper WASM cache cleared");
-          if (piperVoicesLoaded) loadPiperVoices();
         } catch (err) {
           showToast(`Cache clear failed: ${err.message}`);
         }
       });
 
       /* =========================================================
-         ENGINE 6: BROWSER NATIVE VOICES & SMART EMOTION PARSER
+         ENGINE 6: BROWSER NATIVE HINDI & SMART EMOTION PARSER
          ========================================================= */
       nativeRate.addEventListener("input", () => {
         nativeRateVal.textContent = `${parseFloat(nativeRate.value).toFixed(2)}x`;
@@ -2594,9 +2697,10 @@ export default async function handler(req, res) {
         populateNativeVoices();
         window.speechSynthesis.onvoiceschanged = populateNativeVoices;
       }
+
       refreshNativeVoicesBtn.addEventListener("click", () => {
         populateNativeVoices();
-        showToast("Device voice list refreshed");
+        showToast("Device voices refreshed");
       });
 
       function parseEmotionSegments(rawText) {
@@ -2613,12 +2717,12 @@ export default async function handler(req, res) {
               segments.push({ type: "pause", ms: 650 });
             } else if (tag === "[whispers]" || tag === "[shush]") {
               mood = "whisper";
-              if (tag === "[shush]") segments.push({ type: "pause", ms: 240 });
+              if (tag === "[shush]") segments.push({ type: "pause", ms: 250 });
             } else if (tag === "[excited]") {
               mood = "excited";
             } else if (tag === "[sad]" || tag === "[crying]") {
               mood = "sad";
-              segments.push({ type: "pause", ms: 220 });
+              segments.push({ type: "pause", ms: 230 });
             } else if (tag === "[laughs]") {
               mood = "laugh";
               segments.push({ type: "pause", ms: 160 });
@@ -2635,14 +2739,14 @@ export default async function handler(req, res) {
 
       function speakBrowserNative(rawText) {
         if (!("speechSynthesis" in window)) {
-          showBanner("error", "This browser does not support built-in Web Speech Synthesis.");
+          showBanner("error", "Web Speech Synthesis is not available in this browser.");
           return;
         }
         stopAllPlayback();
 
         const segments = parseEmotionSegments(rawText);
         if (!segments.some((s) => s.type === "speech")) {
-          showToast("Write some Hindi or Hinglish text first");
+          showToast("Enter some Hindi or Hinglish text first");
           return;
         }
 
@@ -2655,10 +2759,10 @@ export default async function handler(req, res) {
           : voices.find((v) => (v.lang || "").toLowerCase().startsWith("hi")) ||
             voices.find((v) => (v.lang || "").toLowerCase().includes("in"));
 
-        const clean = stripTags(rawText).slice(0, 42);
+        const snippet = stripAllTags(rawText).slice(0, 42);
         playerBadge.textContent = "Native Offline";
         playerBadge.classList.add("show");
-        playerTrack.textContent = `${picked ? picked.name : "Hindi Voice"} — ${clean}`;
+        playerTrack.textContent = `${picked ? picked.name : "Hindi Voice"} — ${snippet}`;
         playerTime.textContent = "Live";
         playPauseBtn.disabled = false;
         downloadBtn.disabled = true;
@@ -2670,7 +2774,7 @@ export default async function handler(req, res) {
         showToast("Speaking via Browser Native Hindi");
 
         let idx = 0;
-        const step = () => {
+        const nextSegment = () => {
           if (runId !== nativeRunId) return;
           if (idx >= segments.length) {
             nativeSpeaking = false;
@@ -2681,7 +2785,7 @@ export default async function handler(req, res) {
 
           const seg = segments[idx++];
           if (seg.type === "pause") {
-            nativePauseTimer = setTimeout(step, seg.ms);
+            nativePauseTimer = setTimeout(nextSegment, seg.ms);
             return;
           }
 
@@ -2718,12 +2822,12 @@ export default async function handler(req, res) {
           u.rate = rate;
           u.pitch = pitch;
           u.volume = vol;
-          u.onend = step;
-          u.onerror = step;
+          u.onend = nextSegment;
+          u.onerror = nextSegment;
           window.speechSynthesis.speak(u);
         };
 
-        step();
+        nextSegment();
       }
 
       /* =========================================================
@@ -2804,7 +2908,7 @@ export default async function handler(req, res) {
 
       function downloadTake(take) {
         if (!take || !take.url) {
-          showToast("No downloadable file for this take");
+          showToast("No audio file ready to download");
           return;
         }
         const a = document.createElement("a");
@@ -2819,7 +2923,7 @@ export default async function handler(req, res) {
       function renderTakes() {
         takesCount.textContent = `${takes.length} ${takes.length === 1 ? "take" : "takes"}`;
         if (!takes.length) {
-          takesList.innerHTML = '<div class="takes-empty">अभी कोई आवाज़ नहीं बनी — दाईं ओर से इंजन चुनकर "आवाज़ बनाएं" दबाएँ।</div>';
+          takesList.innerHTML = '<div class="takes-empty">अभी कोई आवाज़ नहीं बनी — ऊपर "आवाज़ बनाएं" दबाकर तुरंत शुरू करें।</div>';
           return;
         }
         takesList.innerHTML = "";
@@ -2866,7 +2970,7 @@ export default async function handler(req, res) {
         currentTake = null;
         currentAudio = null;
         playerBadge.classList.remove("show");
-        playerTrack.textContent = "Ready to craft Hindi expressive voice...";
+        playerTrack.textContent = "Ready — Edge Neural Hindi is pre-connected";
         playerTime.textContent = "0:00 / 0:00";
         playPauseBtn.disabled = true;
         downloadBtn.disabled = true;
@@ -2894,7 +2998,7 @@ export default async function handler(req, res) {
       downloadBtn.addEventListener("click", () => downloadTake(currentTake));
 
       /* =========================================================
-         PCM BASE64 (24kHz 16-bit MONO) TO ACCURATE WAV BLOB URL
+         BASE64 24kHz 16-BIT MONO PCM -> VALID RIFF WAV BLOB URL
          ========================================================= */
       function pcmBase64ToWavUrl(base64Str, sampleRate = 24000) {
         const binary = atob(base64Str);
@@ -2945,7 +3049,7 @@ export default async function handler(req, res) {
         }
 
         const engine = engineSelect.value;
-        const snippet = stripTags(rawText).slice(0, 44) || rawText.slice(0, 44);
+        const snippet = stripAllTags(rawText).slice(0, 44) || rawText.slice(0, 44);
         const timeStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
 
         // Engine 6: Browser Native Hindi
@@ -2955,46 +3059,43 @@ export default async function handler(req, res) {
         }
 
         setBusy(true, "बुन रहे हैं... Synthesizing");
-        showBanner("info", "Synthesizing audio, please wait...");
+        showBanner("info", "Synthesizing Hindi voice, please wait...");
 
         try {
-          /* ---------- 1. EDGE NEURAL TTS (VERCEL PROXY) ---------- */
-          if (engine === "edge-proxy") {
-            const base = cleanBaseUrl(edgeProxyUrl.value);
-            if (!base) {
-              throw {
-                code: "MISSING_PROXY",
-                message: "Paste your free Vercel Proxy URL first to use Edge Neural TTS on Chrome, Brave, and mobile."
-              };
-            }
-            syncProxyUrl(base);
-
+          /* ---------- 1. EDGE NEURAL TTS (PRE-CONNECTED PROXY) ---------- */
+          if (engine === "edge") {
+            const proxyUrl = getActiveProxyUrl();
             const voice = edgeVoiceSelect.value;
             const rateNum = parseInt(edgeRate.value, 10) || 0;
             const pitchNum = parseInt(edgePitch.value, 10) || 0;
             const rate = `${rateNum >= 0 ? "+" : ""}${rateNum}%`;
             const pitch = `${pitchNum >= 0 ? "+" : ""}${pitchNum}Hz`;
-            const textToSend = edgeStripTags.checked ? stripTags(rawText) : rawText;
+            const textToSend = edgeAutoClean.checked ? cleanTagsForEdge(rawText) : rawText;
 
-            const res = await fetch(`${base}/api/edge-tts`, {
+            if (!textToSend) throw new Error("No speakable text left after cleaning emotion tags.");
+
+            const res = await fetch(`${proxyUrl}/api/edge-tts`, {
               method: "POST",
               headers: { "Content-Type": "application/json" },
               body: JSON.stringify({ text: textToSend, voice, rate, pitch })
             });
 
             if (!res.ok) {
-              const errObj = await res.json().catch(() => ({}));
-              throw new Error(errObj.error || `Edge proxy returned HTTP ${res.status}`);
+              if (res.status === 401) {
+                throw new Error("Proxy returned 401: Turn off Vercel Deployment Protection on vaani-tts-flax.vercel.app.");
+              }
+              throw new Error(await parseHttpError(res, "Edge Neural proxy error"));
             }
 
             const blob = await res.blob();
             const blobUrl = URL.createObjectURL(blob);
+            const shortVoice = voice.split("-").pop().replace("Neural", "");
             hideBanner();
             addTake({
               id: Date.now(),
               engineId: "edge",
               engineLabel: "Edge Neural",
-              voiceName: voice.replace("hi-IN-", "").replace("Neural", ""),
+              voiceName: shortVoice,
               snippet,
               timeStr,
               durationStr: "",
@@ -3008,18 +3109,18 @@ export default async function handler(req, res) {
           else if (engine === "gemini") {
             const apiKey = geminiKeyInput.value.trim();
             if (!apiKey) {
-              throw new Error("Paste your free Google AI Studio API key above (click 'Get Free Key' — zero phone number required).");
+              throw new Error("Paste your free Google AI Studio API key above (click 'Get Free Key' — zero phone needed).");
             }
             saveLocal("vaani_gemini_key", apiKey);
 
             const model = geminiModel.value;
             const voiceName = geminiVoice.value;
             const style = geminiStyle.value.trim() ||
-              "Speak naturally in expressive Hindi, performing all bracketed emotions like laughs, whispers, sighs, crying, and pauses authentically.";
+              "Speak in natural, expressive Indian Hindi and authentically act out every emotion tag like laughs, whispers, crying, sighs, shush, and pauses.";
 
             const prompt =
-              `You are an expressive Hindi voice actor. Follow this acting direction: ${style}\n` +
-              `Perform every bracketed sound/emotion cue ([excited], [laughs], [crying], [whispers], [shush], [sighs], [gasps], [sad], [pause]) authentically without ever pronouncing the bracketed cue words aloud.\n\n` +
+              `Director cue: ${style}\n` +
+              `Perform every bracketed cue ([excited], [laughs], [crying], [whispers], [shush], [sighs], [gasps], [sad], [pause]) authentically without ever pronouncing the cue words aloud.\n\n` +
               `Script:\n${rawText}`;
 
             const res = await fetch(
@@ -3041,21 +3142,19 @@ export default async function handler(req, res) {
               }
             );
 
-            const data = await res.json().catch(() => ({}));
             if (!res.ok) {
+              const errMsg = await parseHttpError(res, "Gemini TTS error");
               if (res.status === 429) {
-                throw {
-                  code: "QUOTA_429",
-                  message: "Gemini free tier rate/daily quota reached (429). Wait ~25s or switch instantly to Edge Proxy or Offline Hindi."
-                };
+                throw new Error("Gemini free quota/rate limit reached (429). Wait ~25s or switch to pre-connected Edge Neural TTS.");
               }
-              throw new Error(data?.error?.message || `Gemini API error (HTTP ${res.status}).`);
+              throw new Error(errMsg);
             }
 
+            const data = await res.json();
             const parts = data?.candidates?.[0]?.content?.parts || [];
             const audioPart = parts.find((p) => p.inlineData && p.inlineData.data);
             if (!audioPart) {
-              throw new Error("Gemini returned no audio data. Try shortening the script or retrying.");
+              throw new Error("Gemini returned no audio data. Try slightly shorter text or retry.");
             }
 
             const mime = audioPart.inlineData.mimeType || "audio/L16;codec=pcm;rate=24000";
@@ -3094,7 +3193,7 @@ export default async function handler(req, res) {
           else if (engine === "elevenlabs") {
             const apiKey = elKeyInput.value.trim();
             if (!apiKey) {
-              throw new Error("Paste your ElevenLabs API key above (Email/Google sign-in, no phone verification).");
+              throw new Error("Paste your ElevenLabs API key above (Email/Google login, no phone verification).");
             }
             saveLocal("vaani_eleven_key", apiKey);
 
@@ -3104,7 +3203,6 @@ export default async function handler(req, res) {
               : (elVoiceSelect.options[elVoiceSelect.selectedIndex]?.textContent.split(" (")[0] || "Voice");
             const modelId = elModel.value;
 
-            // Strict payload for eleven_v3 vs multilingual_v2
             const voiceSettings = modelId === "eleven_v3"
               ? { stability: elV3Stability }
               : {
@@ -3129,12 +3227,7 @@ export default async function handler(req, res) {
             });
 
             if (!res.ok) {
-              const errData = await res.json().catch(() => ({}));
-              const detail = errData?.detail?.message || errData?.detail || `HTTP ${res.status}`;
-              if (res.status === 429) {
-                throw { code: "QUOTA_429", message: `ElevenLabs quota/rate limit: ${detail}` };
-              }
-              throw new Error(`ElevenLabs error: ${typeof detail === "string" ? detail : JSON.stringify(detail)}`);
+              throw new Error(await parseHttpError(res, "ElevenLabs error"));
             }
 
             const blob = await res.blob();
@@ -3154,34 +3247,31 @@ export default async function handler(req, res) {
             showToast("ElevenLabs MP3 ready");
           }
 
-          /* ---------- 4. FISH AUDIO (VERCEL PROXY) ---------- */
-          else if (engine === "fish-proxy") {
-            const base = cleanBaseUrl(fishProxyUrl.value);
-            if (!base) {
-              throw {
-                code: "MISSING_PROXY",
-                message: "Paste your free Vercel Proxy URL first to route Fish Audio cleanly without CORS blocks."
-              };
-            }
-            syncProxyUrl(base);
+          /* ---------- 4. FISH AUDIO (PRE-CONNECTED PROXY) ---------- */
+          else if (engine === "fish") {
+            const proxyUrl = getActiveProxyUrl();
+            const apiKey = fishKeyInput.value.trim();
+            saveLocal("vaani_fish_key", apiKey);
 
-            const fKey = fishKeyInput.value.trim();
-            saveLocal("vaani_fish_key", fKey);
-
-            const model = fishModel.value;
             const reference_id = fishRefId.value.trim() || undefined;
             const headers = { "Content-Type": "application/json" };
-            if (fKey) headers["x-fish-key"] = fKey;
+            if (apiKey) headers["x-fish-key"] = apiKey;
 
-            const res = await fetch(`${base}/api/fish-tts`, {
+            const payload = {
+              text: rawText,
+              apiKey: apiKey || undefined,
+              model: "s2.1-pro-free",
+              reference_id
+            };
+
+            const res = await fetch(`${proxyUrl}/api/fish-tts`, {
               method: "POST",
               headers,
-              body: JSON.stringify({ text: rawText, model, reference_id })
+              body: JSON.stringify(payload)
             });
 
             if (!res.ok) {
-              const errObj = await res.json().catch(() => ({}));
-              throw new Error(errObj.error || `Fish proxy returned HTTP ${res.status}`);
+              throw new Error(await parseHttpError(res, "Fish Audio proxy error"));
             }
 
             const blob = await res.blob();
@@ -3191,7 +3281,7 @@ export default async function handler(req, res) {
               id: Date.now(),
               engineId: "fish",
               engineLabel: "Fish Audio",
-              voiceName: model,
+              voiceName: "s2.1-pro-free",
               snippet,
               timeStr,
               durationStr: "",
@@ -3202,76 +3292,69 @@ export default async function handler(req, res) {
           }
 
           /* ---------- 5. PIPER OFFLINE AI (WASM) ---------- */
-          else if (engine === "piper-wasm") {
-            const voiceId = piperVoiceSelect.value || "en_US-hfc_female-medium";
-            const cleanText = stripTags(rawText);
-            if (!cleanText) throw new Error("No speakable text left after stripping bracket tags.");
+          else if (engine === "piper") {
+            const voiceId = piperVoiceSelect.value || "hi_IN-rohan-medium";
+            const cleanText = stripAllTags(rawText);
+            if (!cleanText) throw new Error("No speakable text left after stripping emotion tags.");
 
             piperProgressBox.classList.add("show");
-            piperProgressLabel.textContent = "Loading Piper WASM engine...";
+            piperProgressLabel.textContent = "Loading Piper WASM runtime...";
             piperProgressPct.textContent = "0%";
             piperProgressFill.style.width = "0%";
 
-            const tts = await getPiperModule();
+            const vits = await getVitsModule();
             const onProgress = (prog) => {
               if (!prog || !prog.total) return;
               const pct = Math.min(100, Math.round((prog.loaded / prog.total) * 100));
-              piperProgressLabel.textContent = `Downloading ONNX model (${voiceId})...`;
+              piperProgressLabel.textContent = `Caching ${voiceId} (~60MB)...`;
               piperProgressPct.textContent = `${pct}%`;
               piperProgressFill.style.width = `${pct}%`;
-              showBanner("info", `Downloading ONNX model ${pct}% (cached offline after first run)...`);
+              showBanner("info", `Downloading offline Hindi model: ${pct}% (cached permanently in browser)...`);
             };
 
-            const stored = (await tts.stored?.().catch(() => [])) || [];
-            if (!stored.includes(voiceId) && typeof tts.download === "function") {
-              await tts.download(voiceId, onProgress);
+            const stored = (await vits.stored?.().catch(() => [])) || [];
+            if (!stored.includes(voiceId) && typeof vits.download === "function") {
+              await vits.download(voiceId, onProgress);
             }
 
-            piperProgressLabel.textContent = "Synthesizing audio locally in WASM...";
+            piperProgressLabel.textContent = "Synthesizing Hindi WAV locally in WASM...";
             piperProgressPct.textContent = "100%";
             piperProgressFill.style.width = "100%";
-            showBanner("info", "Synthesizing WAV locally inside your browser...");
+            showBanner("info", "Synthesizing offline WAV inside your browser...");
 
-            const wavBlob = await tts.predict({ text: cleanText, voiceId }, onProgress);
+            const wavBlob = await vits.predict({ text: cleanText, voiceId }, onProgress);
             const blobUrl = URL.createObjectURL(wavBlob);
 
             piperProgressBox.classList.remove("show");
+            piperStatusText.textContent = `${voiceId} cached offline in OPFS`;
             hideBanner();
             addTake({
               id: Date.now(),
               engineId: "piper",
               engineLabel: "Piper WASM",
-              voiceName: voiceId,
+              voiceName: voiceId.replace("hi_IN-", "").replace("-medium", ""),
               snippet,
               timeStr,
               durationStr: "",
               url: blobUrl,
               ext: "wav"
             });
-            showToast("Piper WASM offline WAV ready");
+            showToast("Piper offline Hindi WAV ready");
           }
         } catch (err) {
           piperProgressBox.classList.remove("show");
           const msg = err?.message || "Voice generation failed.";
           const actions = [];
 
-          if (err?.code === "MISSING_PROXY") {
+          if (engine !== "edge") {
             actions.push({
-              label: "Open Proxy Setup Modal",
+              label: "Try Pre-Connected Edge Neural",
               variant: "indigo",
-              onClick: openProxyModal
-            });
-          }
-          if (err?.code === "QUOTA_429") {
-            actions.push({
-              label: "Switch to Edge Proxy",
-              variant: "indigo",
-              onClick: () => switchEngine("edge-proxy")
+              onClick: () => switchEngine("edge")
             });
           }
           actions.push({
-            label: "Play Instant Offline Hindi",
-            variant: "",
+            label: "Switch to Instant Offline Hindi",
             onClick: () => {
               switchEngine("native");
               speakBrowserNative(scriptInput.value.trim());
@@ -3285,21 +3368,19 @@ export default async function handler(req, res) {
       });
 
       /* =========================================================
-         BOOT: RESTORE SAVED THEME, KEYS & PROXY URL
+         BOOT: RESTORE SAVED SETTINGS & PRE-CONNECTED PROXY
          ========================================================= */
       window.addEventListener("load", () => {
         if (readLocal("vaani_theme") === "dark") applyTheme("dark");
 
+        // Resolve Proxy URL: saved custom URL (if non-empty) OR hardcoded DEFAULT_PROXY_URL
         const savedProxy = readLocal("vaani_proxy_url");
-        if (savedProxy) {
-          edgeProxyUrl.value = savedProxy;
-          fishProxyUrl.value = savedProxy;
-        }
+        syncProxyUI(savedProxy || DEFAULT_PROXY_URL, false);
 
+        // Restore saved API keys
         const savedGemini = readLocal("vaani_gemini_key");
         if (savedGemini) geminiKeyInput.value = savedGemini;
 
-        // Migrate legacy vaani_el_key if present
         const savedEleven = readLocal("vaani_eleven_key") || readLocal("vaani_el_key");
         if (savedEleven) elKeyInput.value = savedEleven;
 
